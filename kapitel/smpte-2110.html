@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<meta name="chapter-id" content="smpte">
+<title>SMPTE ST 2110 – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <nav class="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="../index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="../quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="../evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="../downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="../forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="../impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="smpte-2110.html" class="nav-link active"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Startseite</a> / <span>SMPTE ST 2110</span></div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Kapitel 5 · IP-basierte Produktion</div>
+        <h1 class="chapter-hero-title">🎬 SMPTE ST 2110</h1>
+        <p class="chapter-hero-desc">Der Standard für IP-basierte professionelle Medienproduktion – Video, Audio und Metadaten als separate IP-Ströme.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:#fce7f3;">🎯</div><div class="card-title">Lernziele</div></div>
+        <ul class="lernziele">
+          <li>ST 2110 Suites (2110-10/20/30/40) erklären</li>
+          <li>Unterschied SDI vs. ST 2110 erläutern</li>
+          <li>PTP (Precision Time Protocol) in ST 2110 erklären</li>
+          <li>NMOS IS-04, IS-05, IS-07 definieren</li>
+          <li>NMOS IS-07 für Tally/GPIO erklären</li>
+          <li>ST 2110-30 Paketabstände (Class A / Class C) berechnen</li>
+          <li>Wireshark-Analyse von ST 2110-Streams verstehen</li>
+        </ul>
+      </div>
+
+      <h2>Was ist SMPTE ST 2110?</h2>
+      <p><strong>SMPTE ST 2110</strong> ist eine Familie von Standards für den Transport professioneller Medien (Video, Audio, Metadaten) über <strong>IP-Netzwerke in Echtzeit</strong>. Im Gegensatz zu SDI (Serial Digital Interface) werden Video, Audio und Hilfsdaten in <strong>separate, unabhängige IP-Ströme</strong> aufgeteilt.</p>
+
+      <div class="two-col">
+        <div class="card" style="margin:0;">
+          <div class="card-header"><div class="card-icon" style="background:#fce7f3;">📺</div><div class="card-title">SDI (alt)</div></div>
+          <ul style="font-size:0.9rem;">
+            <li>Alles in einem Kabel: Video + Audio + Metadaten</li>
+            <li>Punkt-zu-Punkt Verbindung</li>
+            <li>Feste Leitungslänge begrenzt</li>
+            <li>Teures proprietäres Equipment</li>
+            <li>Keine Flexibilität</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-header"><div class="card-icon" style="background:#dcfce7;">🌐</div><div class="card-title">ST 2110 (neu)</div></div>
+          <ul style="font-size:0.9rem;">
+            <li>Video, Audio, Metadaten: separate IP-Ströme</li>
+            <li>Standard IP/Ethernet-Infrastruktur</li>
+            <li>Flexible Routing-Matrizen per Software</li>
+            <li>IT-Kompatibilität</li>
+            <li>Skalierbar (UHD, 4K, 8K)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>ST 2110 Dokumenten-Suite</h2>
+
+      <table class="data-table">
+        <thead><tr><th>Standard</th><th>Inhalt</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ST 2110-10</strong></td><td>System Timing (Synchronisation)</td><td>PTP (IEEE 1588)</td></tr>
+          <tr><td><strong>ST 2110-20</strong></td><td>Unkomprimiertes Video über IP</td><td>RTP/UDP/IP</td></tr>
+          <tr><td><strong>ST 2110-21</strong></td><td>Traffic Shaping (Sender-Verhalten)</td><td>–</td></tr>
+          <tr><td><strong>ST 2110-22</strong></td><td>Komprimiertes Video über IP</td><td>JPEG XS, J2K</td></tr>
+          <tr><td><strong>ST 2110-30</strong></td><td>PCM-Audio über IP</td><td>AES67</td></tr>
+          <tr><td><strong>ST 2110-31</strong></td><td>AES3-Audio über IP</td><td>AES67</td></tr>
+          <tr><td><strong>ST 2110-40</strong></td><td>Hilfsdaten / Metadaten (VANC)</td><td>RTP/UDP/IP</td></tr>
+        </tbody>
+      </table>
+
+      <h2>PTP – Precision Time Protocol</h2>
+      <p>Da Video, Audio und Metadaten unabhängig übertragen werden, müssen alle Geräte auf <strong>eine gemeinsame Zeitbasis</strong> synchronisiert sein. PTP (IEEE 1588v2) erreicht Genauigkeiten im <strong>Nanosekunden-Bereich</strong> – hundertmal genauer als NTP.</p>
+
+      <h3>Schritt 1: Best Master Clock Algorithm (BMCA) – Grandmaster-Wahl</h3>
+      <p>Bevor irgendetwas synchronisiert wird, muss das Netzwerk entscheiden, <em>wer</em> die Zeitreferenz (Grandmaster) ist. Jedes PTP-fähige Gerät sendet regelmäßig <strong>Announce-Nachrichten</strong>, die Informationen über seine Uhr enthalten:</p>
+
+      <div class="card">
+        <ul class="def-list">
+          <li><span class="def-term">Priority 1</span><span>Manuell konfigurierter Vorrangwert (0–255, niedriger = besser). Ein GPS-synchronisierter Grandmaster bekommt Priority 1 = 128, alle anderen = 255.</span></li>
+          <li><span class="def-term">Clock Class</span><span>Gibt die Qualitätsstufe an. Klasse 6 = GPS-synchronisiert, Klasse 135 = aus GPS verloren, Klasse 248 = Freilauf (Default). Niedrigere Klasse gewinnt.</span></li>
+          <li><span class="def-term">Clock Accuracy</span><span>Genauigkeit der Uhr, z.B. 0x21 = besser als 100 ns, 0x2E = besser als 1 µs. Feinere Genauigkeit gewinnt bei gleicher Klasse.</span></li>
+          <li><span class="def-term">Clock Identity</span><span>Eindeutige 64-Bit-ID (EUI-64, abgeleitet aus MAC-Adresse). Tiebreaker bei gleichen Werten.</span></li>
+        </ul>
+        <div class="info-box tip" style="margin:0.5rem 0 0;">
+          <div class="info-box-icon">💡</div>
+          <div class="info-box-content"><p style="margin:0;">BMCA vergleicht eingehende Announce-Nachrichten nach dieser Priorität. Das Gerät mit den besten Werten wird <strong>Grandmaster</strong>. Fällt der Grandmaster aus, wählt BMCA automatisch den nächstbesten Kandidaten.</p></div>
+        </div>
+      </div>
+
+      <h3>Schritt 2: PTP-Hierarchie im Netzwerk</h3>
+
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:#f0fdf4;font-size:1rem;">⏱️</div><div class="card-title">PTP Hierarchie & Clock-Typen</div></div>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.9rem;">
+          <div style="background:#dbeafe;padding:0.6rem;border-radius:6px;text-align:center;font-weight:700;">🛰️ Grandmaster Clock (GNSS/GPS-synchronisiert)<br><small style="font-weight:400;color:#1e40af;">Ordinary Clock mit einem Port · sendet Announce + Sync alle 125 ms</small></div>
+          <div style="text-align:center;color:#94a3b8;font-size:0.8rem;">↓ Sync / Follow_Up</div>
+          <div style="background:#e0f2fe;padding:0.6rem;border-radius:6px;text-align:center;font-weight:600;">🔀 Boundary Clock (PTP-fähiger Switch)<br><small style="font-weight:400;color:#0369a1;">Slave upstream · Grandmaster downstream · terminiert PTP-Pakete</small></div>
+          <div style="text-align:center;color:#94a3b8;font-size:0.8rem;">↓ Sync / Follow_Up</div>
+          <div style="display:flex;gap:0.5rem;">
+            <div style="flex:1;background:#f0fdf4;padding:0.5rem;border-radius:6px;text-align:center;font-size:0.85rem;">📷 Slave Clock<br><small>Kamera</small></div>
+            <div style="flex:1;background:#f0fdf4;padding:0.5rem;border-radius:6px;text-align:center;font-size:0.85rem;">🎙️ Slave Clock<br><small>Audio Interface</small></div>
+            <div style="flex:1;background:#f0fdf4;padding:0.5rem;border-radius:6px;text-align:center;font-size:0.85rem;">🖥️ Slave Clock<br><small>Medienserver</small></div>
+          </div>
+        </div>
+        <div style="margin-top:0.75rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;font-size:0.8rem;">
+          <div style="background:#fef9c3;padding:0.5rem;border-radius:6px;"><strong>Ordinary Clock</strong><br>Ein Port. Entweder Grandmaster oder Slave.</div>
+          <div style="background:#fce7f3;padding:0.5rem;border-radius:6px;"><strong>Boundary Clock</strong><br>Mehrere Ports. Synchronisiert sich upstream, ist GM downstream. Empfohlen für ST 2110.</div>
+          <div style="background:#dcfce7;padding:0.5rem;border-radius:6px;"><strong>Transparent Clock</strong><br>Korrigiert Residence Time in Paketen, ohne eigene Synchronisation. Für einfachere Netze.</div>
+        </div>
+      </div>
+
+      <h3>Schritt 3: Der 4-Timestamp-Mechanismus</h3>
+      <p>PTP synchronisiert einen Slave auf den Master durch <strong>vier Zeitstempel</strong> in zwei Nachrichtenpaaren. So kann der Slave seinen Uhrenversatz (<em>Offset</em>) und die Laufzeit (<em>Delay</em>) berechnen:</p>
+
+      <div class="card" style="overflow-x:auto;">
+        <div style="display:grid;grid-template-columns:1fr 60px 1fr;min-width:320px;gap:0;font-size:0.875rem;">
+
+          <!-- Header -->
+          <div style="background:var(--hsmw-blue);color:white;padding:0.6rem;border-radius:8px 0 0 0;text-align:center;font-weight:700;">Master (Grandmaster)</div>
+          <div style="background:#1a2638;padding:0.6rem 0;text-align:center;"></div>
+          <div style="background:var(--hsmw-blue);color:white;padding:0.6rem;border-radius:0 8px 0 0;text-align:center;font-weight:700;">Slave (Kamera / Switch)</div>
+
+          <!-- Sync -->
+          <div style="padding:0.8rem;border:1px solid #e2e8f0;border-right:none;display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;">
+            <span style="background:#dbeafe;border:2px solid #2563eb;padding:0.3rem 0.6rem;border-radius:6px;font-weight:700;color:#1e3a8a;">① Sync</span>
+            <span style="color:#64748b;font-size:0.78rem;">t1 gestempelt</span>
+          </div>
+          <div style="border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:100%;height:2px;background:linear-gradient(90deg,#2563eb,#2563eb);position:relative;">
+              <div style="position:absolute;right:-4px;top:-5px;color:#2563eb;font-size:0.9rem;">▶</div>
+            </div>
+          </div>
+          <div style="padding:0.8rem;border:1px solid #e2e8f0;border-left:none;display:flex;align-items:center;gap:0.5rem;">
+            <span style="color:#64748b;font-size:0.78rem;">t2 gestempelt</span>
+            <span style="background:#dcfce7;border:2px solid #16a34a;padding:0.3rem 0.6rem;border-radius:6px;font-weight:700;color:#14532d;">Empfang</span>
+          </div>
+
+          <!-- Follow_Up (optional note) -->
+          <div style="padding:0.3rem 0.8rem;border:1px solid #e2e8f0;border-right:none;border-top:none;display:flex;align-items:center;justify-content:flex-end;">
+            <span style="background:#f1f5f9;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.75rem;color:#64748b;">Follow_Up → liefert exaktes t1</span>
+          </div>
+          <div style="border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:100%;height:1px;background:#94a3b8;position:relative;">
+              <div style="position:absolute;right:-4px;top:-5px;color:#94a3b8;font-size:0.9rem;">▶</div>
+            </div>
+          </div>
+          <div style="padding:0.3rem 0.8rem;border:1px solid #e2e8f0;border-left:none;border-top:none;display:flex;align-items:center;">
+            <span style="font-size:0.75rem;color:#64748b;">t1 bekannt</span>
+          </div>
+
+          <!-- Delay_Req -->
+          <div style="padding:0.8rem;border:1px solid #e2e8f0;border-right:none;border-top:none;display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;">
+            <span style="background:#fef9c3;border:2px solid #ca8a04;padding:0.3rem 0.6rem;border-radius:6px;font-weight:700;color:#713f12;">Empfang</span>
+            <span style="color:#64748b;font-size:0.78rem;">t4 gestempelt</span>
+          </div>
+          <div style="border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:100%;height:2px;background:linear-gradient(90deg,#ca8a04,#ca8a04);position:relative;">
+              <div style="position:absolute;left:-4px;top:-5px;color:#ca8a04;font-size:0.9rem;">◀</div>
+            </div>
+          </div>
+          <div style="padding:0.8rem;border:1px solid #e2e8f0;border-left:none;border-top:none;display:flex;align-items:center;gap:0.5rem;">
+            <span style="background:#fce7f3;border:2px solid #db2777;padding:0.3rem 0.6rem;border-radius:6px;font-weight:700;color:#831843;">② Delay_Req</span>
+            <span style="color:#64748b;font-size:0.78rem;">t3 gestempelt</span>
+          </div>
+
+          <!-- Delay_Resp -->
+          <div style="padding:0.3rem 0.8rem;border:1px solid #e2e8f0;border-right:none;border-top:none;display:flex;align-items:center;justify-content:flex-end;">
+            <span style="background:#f1f5f9;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.75rem;color:#64748b;">Delay_Resp → liefert t4 an Slave</span>
+          </div>
+          <div style="border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:100%;height:1px;background:#94a3b8;position:relative;">
+              <div style="position:absolute;right:-4px;top:-5px;color:#94a3b8;font-size:0.9rem;">▶</div>
+            </div>
+          </div>
+          <div style="padding:0.3rem 0.8rem;border:1px solid #e2e8f0;border-left:none;border-top:none;display:flex;align-items:center;">
+            <span style="font-size:0.75rem;color:#64748b;">t4 bekannt → <strong>Berechnung</strong></span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="key-concept">
+        <div class="key-concept-title">Formeln: Offset & Delay berechnen</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-family:monospace;font-size:0.95rem;">
+          <div style="background:#dbeafe;padding:0.8rem;border-radius:8px;text-align:center;">
+            <div style="font-size:0.75rem;color:#64748b;font-family:sans-serif;margin-bottom:0.3rem;">Pfadverzögerung (Link Delay)</div>
+            <strong>Delay = ((t2−t1) + (t4−t3)) / 2</strong>
+          </div>
+          <div style="background:#dcfce7;padding:0.8rem;border-radius:8px;text-align:center;">
+            <div style="font-size:0.75rem;color:#64748b;font-family:sans-serif;margin-bottom:0.3rem;">Uhrenversatz (Clock Offset)</div>
+            <strong>Offset = ((t2−t1) − (t4−t3)) / 2</strong>
+          </div>
+        </div>
+        <p style="margin:0.75rem 0 0;font-size:0.85rem;color:#475569;">
+          <strong>t1</strong> = Master sendet Sync &nbsp;·&nbsp; <strong>t2</strong> = Slave empfängt Sync &nbsp;·&nbsp; <strong>t3</strong> = Slave sendet Delay_Req &nbsp;·&nbsp; <strong>t4</strong> = Master empfängt Delay_Req<br>
+          Der Slave korrigiert seine Uhr um den berechneten Offset – so erreicht PTP Genauigkeiten im <strong>Nanosekunden-Bereich</strong>.
+        </p>
+      </div>
+
+      <h3>Schritt 4: Der Synchronisations-Servo-Loop</h3>
+      <p>Das einmalige Berechnen von Offset und Delay reicht nicht – Uhren driften ständig. PTP korrigiert kontinuierlich:</p>
+
+      <div class="card">
+        <div style="display:flex;flex-direction:column;gap:0.3rem;font-size:0.875rem;">
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <div style="background:#dbeafe;border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;color:#1e3a8a;">1</div>
+            <div><strong>Messen:</strong> Grandmaster sendet alle <strong>125 ms</strong> ein Sync-Paket. Der Slave misst t1–t4 und berechnet aktuellen Offset.</div>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <div style="background:#dcfce7;border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;color:#14532d;">2</div>
+            <div><strong>Filtern:</strong> Ein PI-Regler (Proportional-Integral) glättet Messschwankungen durch Jitter und Netzlast-Spitzen.</div>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <div style="background:#fef9c3;border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;color:#713f12;">3</div>
+            <div><strong>Korrigieren:</strong> Der Slave passt seine lokale Uhr an – entweder per <em>Step</em> (einmaliger Sprung &gt; 1 µs) oder <em>Slew</em> (langsames Nachführen bei kleinen Abweichungen).</div>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <div style="background:#fce7f3;border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;color:#831843;">4</div>
+            <div><strong>Lock:</strong> Nach dem Einregeln ist der Slave <em>locked</em> – typisch &lt; 100 ns Abweichung. Das System überwacht kontinuierlich und korrigiert Drift.</div>
+          </div>
+        </div>
+        <div style="margin-top:0.75rem;padding:0.6rem;background:#f8fafc;border-radius:6px;font-size:0.8rem;color:#475569;">
+          <strong>Typische Werte für ST 2110:</strong> Sync-Intervall 125 ms · Delay-Request-Intervall 1 s · Zielgenauigkeit &lt; 100 ns · Lock-Zeit ~30 s nach Start
+        </div>
+      </div>
+
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausur-Zusammenfassung PTP</div>
+          <p><strong>BMCA</strong> wählt den Grandmaster anhand Priority 1 → Clock Class → Clock Accuracy → Clock Identity.<br>
+          <strong>4 Timestamps:</strong> t1 (Master sendet) · t2 (Slave empfängt) · t3 (Slave sendet Delay_Req) · t4 (Master empfängt)<br>
+          <strong>Offset</strong> = ((t2−t1) − (t4−t3)) / 2 &nbsp;&nbsp; <strong>Delay</strong> = ((t2−t1) + (t4−t3)) / 2<br>
+          <strong>Boundary Clock</strong> in Switches = empfohlen für ST 2110 · <strong>TTL = 1</strong> bei PTP-Paketen (link-local)</p>
+        </div>
+      </div>
+
+      <div class="info-box tip">
+        <div class="info-box-icon">💡</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Warum braucht ST 2110 PTP?</div>
+          <p>Video (2110-20), Audio (2110-30) und Metadaten (2110-40) kommen von verschiedenen Geräten und laufen unabhängig durchs Netzwerk. Am Empfänger müssen sie wieder exakt zusammenpassen – eine Millisekunde Versatz produziert hörbaren Lippensync-Fehler. PTP sorgt dafür, dass alle Geräte auf die gleiche Zeitbasis synchronisiert sind.</p>
+        </div>
+      </div>
+
+      <h2>NMOS – Networked Media Open Specifications</h2>
+      <p><strong>NMOS</strong> (von AMWA, Advanced Media Workflow Association) sind offene APIs zur Steuerung und Verwaltung von ST 2110-Systemen:</p>
+
+      <div class="card">
+        <ul class="def-list">
+          <li>
+            <span class="def-term">NMOS IS-04</span>
+            <span><strong>Discovery & Registration</strong> – Automatische Erkennung und Registrierung von Geräten (Nodes, Sources, Senders, Receivers) im Netzwerk. Jedes Gerät registriert sich beim Registry.</span>
+          </li>
+          <li>
+            <span class="def-term">NMOS IS-05</span>
+            <span><strong>Connection Management</strong> – API zum Aufbau und Abbau von Verbindungen zwischen Sendern (Senders) und Empfängern (Receivers). Ersetzt traditionelle Routing-Matrizen.</span>
+          </li>
+          <li>
+            <span class="def-term">NMOS IS-07</span>
+            <span><strong>Event & Tally</strong> – Überträgt Steuersignale/GPIO-Zustände. Eine Quelle kann ihren Zustand (z.B. On-Air-Tally) veröffentlichen und abonnierte Empfänger werden automatisch informiert.</span>
+          </li>
+          <li>
+            <span class="def-term">NMOS IS-08</span>
+            <span><strong>Audio Channel Mapping</strong> – Flexibles Routing von Audio-Kanälen. Ermöglicht, einzelne Kanäle aus Multi-Channel-Streams zu extrahieren.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2024 (1 Punkt)</div>
+          <p>„Erläutern Sie, wofür NMOS IS-07 genutzt wird."</p>
+          <p><strong>Antwort:</strong> „Ein Protokoll, das es einer Quelle ermöglicht, ihren Zustand zu veröffentlichen und ihre Zustandsänderungen an abonnierte Empfänger zu übermitteln. Es ist die Tally-GPIO-Funktion bei SMPTE 2110."</p>
+        </div>
+      </div>
+
+      <h2>ST 2110-30 Paketabstände & Payload-Berechnung</h2>
+      <p>ST 2110-30 definiert Audio-Pakete mit festen Zeitabständen. Der Standard unterscheidet zwei Klassen:</p>
+
+      <div class="two-col">
+        <div class="card" style="margin:0;border-top:4px solid #4f46e5;">
+          <h4 style="color:#4f46e5;">Class A – Ultra Low Latency</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Paketabstand: <strong>125 µs</strong></li>
+            <li>Samples pro Kanal @ 48 kHz: <strong>6 Samples</strong></li>
+            <li>Einsatz: Studio-Monitoring, sehr latenzreiche Anwendungen</li>
+            <li>Höhere Paketrate, mehr Overhead</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0;border-top:4px solid #16a34a;">
+          <h4 style="color:#16a34a;">Class C – Standard Broadcast</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Paketabstand: <strong>1 ms</strong></li>
+            <li>Samples pro Kanal @ 48 kHz: <strong>48 Samples</strong></li>
+            <li>Einsatz: Standard Broadcast, normaler Produktionsbetrieb</li>
+            <li>Geringere Paketrate, effizientere Übertragung</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausuraufgabe: Payload-Berechnung ST 2110-30</div>
+          <p>Aufgabe: Berechnen Sie die Paketgröße für einen ST 2110-30 Audio-Stream (Class C, 8 Kanäle, 48 kHz, 24 Bit).</p>
+        </div>
+      </div>
+
+      <div class="key-concept">
+        <div class="key-concept-title">Schritt-für-Schritt: Payload-Berechnung (Class C)</div>
+        <div style="font-family:monospace;font-size:0.9rem;line-height:2;">
+          <div><strong>Samples pro Kanal:</strong> 48 kHz × 1 ms = <span style="color:#2A6BB7;font-weight:700;">48 Samples</span></div>
+          <div><strong>Bytes pro Sample:</strong> 24 Bit = <span style="color:#2A6BB7;font-weight:700;">3 Bytes</span></div>
+          <div><strong>Kanäle:</strong> <span style="color:#2A6BB7;font-weight:700;">8 Kanäle</span></div>
+          <div style="border-top:1px solid #cbd5e1;margin-top:0.5rem;padding-top:0.5rem;">
+            <strong>Audio-Payload:</strong> 48 × 3 × 8 = <span style="color:#16a34a;font-weight:700;font-size:1.1rem;">1.152 Bytes</span>
+          </div>
+          <div style="margin-top:0.5rem;font-size:0.85rem;color:#64748b;">
+            + RTP-Header: 12 Bytes<br>
+            + UDP-Header: 8 Bytes<br>
+            + IPv4-Header: 20 Bytes<br>
+            + Ethernet-Header: 14 Bytes
+          </div>
+          <div style="border-top:1px solid #cbd5e1;margin-top:0.5rem;padding-top:0.5rem;">
+            <strong>Gesamtpaket:</strong> 1.152 + 12 + 8 + 20 + 14 = <span style="color:#16a34a;font-weight:700;font-size:1.1rem;">1.206 Bytes</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Wireshark-Analyse von ST 2110-Streams</h2>
+      <p>In der Klausur / im Praktikum werden ST 2110-Streams mit Wireshark analysiert. Wichtige Techniken:</p>
+
+      <div class="card">
+        <ul class="def-list">
+          <li>
+            <span class="def-term">Decode As → RTP</span>
+            <span>ST 2110-Audio läuft über UDP. Wireshark erkennt RTP nicht automatisch. Rechtsklick auf ein UDP-Paket → <strong>Decode As → RTP</strong> – danach zeigt Wireshark RTP-Header, Timestamp und Sequence Number korrekt an.</span>
+          </li>
+          <li>
+            <span class="def-term">PTP TTL = 1</span>
+            <span>PTP-Nachrichten (Delay_Resp, Sync) haben TTL = 1. Das bedeutet: sie sind <strong>link-local</strong> – sie verlassen nie das direkte Subnetz. Der Router wirft das Paket weg, sobald der TTL auf 0 sinkt.</span>
+          </li>
+          <li>
+            <span class="def-term">Multicast 239.x.x.x</span>
+            <span>ST 2110-Streams nutzen den <strong>administrativen Multicast-Bereich 239.0.0.0/8</strong> (RFC 2365). Diese Adressen sind für interne Netzwerke reserviert und werden nicht ins Internet geroutet.</span>
+          </li>
+          <li>
+            <span class="def-term">RTP Sequence Number</span>
+            <span>Wireshark zeigt fortlaufende RTP-Sequenznummern. Lücken (z.B. Sprung von 1234 auf 1236) zeigen <strong>Paketverlust</strong>. Für 1 ms-Pakete bei 48 kHz bedeutet jedes fehlende Paket 48 Samples Audiolücke.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-box tip">
+        <div class="info-box-icon">💡</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Warum TTL = 1 bei PTP?</div>
+          <p>PTP (IEEE 1588) ist ein Protokoll für die lokale Synchronisation. Boundary Clocks in den Switches übernehmen die Zeitinformation und leiten sie lokal weiter. Ein TTL von 1 verhindert, dass PTP-Pakete über Router hinweg ins WAN gelangen und dort Uhren in fremden Netzen synchronisieren.</p>
+        </div>
+      </div>
+
+      <h2>Selbsttest</h2>
+      <div id="mini-quiz-smpte"></div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <a href="srt.html" class="btn btn-secondary">← SRT</a>
+        <a href="sng.html" class="btn btn-primary">SNG →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/questions.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script>
+const container = document.getElementById('mini-quiz-smpte');
+const qs = shuffleArray(QUESTIONS.filter(q => q.category === 'SMPTE ST 2110')).slice(0,3);
+let current = 0;
+function renderQ(){const q=qs[current];container.innerHTML=`<div class="quiz-question-card"><div class="quiz-question-meta"><span class="quiz-question-number">Frage ${current+1}/${qs.length}</span><span class="quiz-question-category">SMPTE ST 2110</span></div><div class="quiz-question-text">${q.question}</div><div class="quiz-options">${q.options.map((o,i)=>`<button class="quiz-option" onclick="answer(${i})"><span class="quiz-option-letter">${'ABCD'[i]}</span><span class="quiz-option-text">${o}</span></button>`).join('')}</div><div class="quiz-explanation" id="exp"></div><div class="quiz-controls" id="ctrl" style="display:none;">${current<qs.length-1?`<button class="btn btn-primary" onclick="next()">Weiter →</button>`:`<a href="../quiz.html" class="btn btn-primary">Zur Übungsklausur 🎯</a>`}</div></div>`;}
+function answer(idx){const q=qs[current];document.querySelectorAll('.quiz-option').forEach(o=>o.disabled=true);const exp=document.getElementById('exp');if(idx===q.correct){document.querySelectorAll('.quiz-option')[idx].classList.add('correct');exp.innerHTML=`<strong>✓ Richtig!</strong> ${q.explanation}`;}else{document.querySelectorAll('.quiz-option')[idx].classList.add('wrong');document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');exp.innerHTML=`<strong>✗ Falsch.</strong> ${q.explanation}`;}exp.classList.add('visible');document.getElementById('ctrl').style.display='flex';}
+function next(){current++;renderQ();}
+renderQ();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<meta name="chapter-id" content="http">
+<title>HTTP Streaming – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <nav class="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="../index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="../quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="../evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="../downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="../forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="../impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="http-streaming.html" class="nav-link active"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Startseite</a> / <span>HTTP Streaming</span></div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Kapitel 3 · Streaming-Protokolle</div>
+        <h1 class="chapter-hero-title">▶️ HTTP Streaming</h1>
+        <p class="chapter-hero-desc">HLS, MPEG-DASH, adaptives Bitrate-Streaming und der Vergleich zu RTMP – Grundlagen der modernen Video-Distribution.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:#dcfce7;">🎯</div><div class="card-title">Lernziele</div></div>
+        <ul class="lernziele">
+          <li>HLS und MPEG-DASH als HTTP-Streaming-Protokolle erklären</li>
+          <li>Vorteile von HTTP Streaming gegenüber RTMP nennen</li>
+          <li>Typische Latenzwerte kennen (mit/ohne Optimierung)</li>
+          <li>Adaptives Bitrate-Streaming (ABR) erläutern</li>
+          <li>RTMP-Standardport (1935) kennen</li>
+        </ul>
+      </div>
+
+      <h2>Überblick: HTTP Streaming</h2>
+      <p>HTTP Streaming nutzt das Standard-Webprotokoll HTTP/HTTPS, um Videostreams auszuliefern. Das Video wird in kleine <strong>Segmente</strong> aufgeteilt, die sequenziell über normale HTTP-Requests abgerufen werden.</p>
+
+      <table class="data-table">
+        <thead><tr><th>Protokoll</th><th>Entwickler</th><th>Format</th><th>Playlist</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HLS</strong></td><td>Apple (2009)</td><td>.ts Segmente</td><td>.m3u8</td></tr>
+          <tr><td><strong>MPEG-DASH</strong></td><td>MPEG/ISO (2012)</td><td>.mp4 Fragmente</td><td>.mpd (XML)</td></tr>
+          <tr><td><strong>RTMP</strong></td><td>Adobe</td><td>Stream</td><td>–</td></tr>
+        </tbody>
+      </table>
+
+      <h2>HLS vs. RTMP – Vorteile von HTTP Streaming</h2>
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2023 (2 Punkte)</div>
+          <p>„Erläutern Sie die Vorteile von HTTP-Streaming gegenüber RTMP."</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card" style="margin:0;border-top:3px solid #16a34a;">
+          <h4>✅ Vorteile HTTP-Streaming</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Port 80/443 → <strong>Firewall-freundlich</strong></li>
+            <li>Kein proprietäres Plugin notwendig (kein Flash)</li>
+            <li><strong>CDN-kompatibel</strong> (Standard-HTTP-Caching)</li>
+            <li>Adaptives Bitrate-Switching (ABR)</li>
+            <li>HTTPS-Verschlüsselung nativ</li>
+            <li>Unterstützung auf allen Geräten/Browsern</li>
+            <li>Open Standard (kein Vendor-Lock-in)</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0;border-top:3px solid #dc2626;">
+          <h4>⚠️ RTMP Nachteile</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Port 1935 – oft durch Firewalls blockiert</li>
+            <li>Proprietäres Adobe-Protokoll</li>
+            <li>Benötigt Flash Player (veraltet)</li>
+            <li>Keine native CDN-Integration</li>
+            <li>Kein ABR-Support</li>
+            <li>Wird von Adobe nicht mehr weiterentwickelt</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Latenz</h2>
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2023 (2 Punkte)</div>
+          <p>„Wie hoch ist die ungefähre Latenz bei einem Streamingserver und wie ohne Latenzoptimierung?"</p>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Protokoll / Modus</th><th>Typische Latenz</th></tr></thead>
+        <tbody>
+          <tr><td>Klassisches HLS (Standard, 6–10s Segmente)</td><td><strong>20–30 Sekunden</strong></td></tr>
+          <tr><td>Low-Latency HLS (LL-HLS)</td><td>2–5 Sekunden</td></tr>
+          <tr><td>MPEG-DASH Standard</td><td>10–30 Sekunden</td></tr>
+          <tr><td>Low-Latency DASH (CMAF)</td><td>2–5 Sekunden</td></tr>
+          <tr><td>RTMP</td><td>~500 ms – 3 Sekunden</td></tr>
+          <tr><td>SRT</td><td>~120 ms – 1 Sekunde</td></tr>
+          <tr><td>WebRTC</td><td>&lt;500 ms</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Adaptives Bitrate-Streaming (ABR)</h2>
+      <p>Bei ABR wird der Stream in <strong>mehreren Qualitätsstufen</strong> bereitgestellt. Der Player misst kontinuierlich die verfügbare Bandbreite und wechselt nahtlos zur passenden Qualität:</p>
+
+      <div class="card">
+        <div style="display:flex;align-items:flex-end;gap:0.25rem;height:100px;padding:0.5rem;">
+          <div style="flex:1;background:#dc2626;height:30%;border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:0.65rem;color:white;font-weight:700;">240p</div>
+          <div style="flex:1;background:#d97706;height:50%;border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:0.65rem;color:white;font-weight:700;">480p</div>
+          <div style="flex:1;background:#16a34a;height:70%;border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:0.65rem;color:white;font-weight:700;">720p</div>
+          <div style="flex:1;background:#2563eb;height:90%;border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:0.65rem;color:white;font-weight:700;">1080p</div>
+          <div style="flex:1;background:#7c3aed;height:100%;border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:0.65rem;color:white;font-weight:700;">4K</div>
+        </div>
+        <p style="font-size:0.85rem;color:#64748b;margin:0.5rem 0 0;">Der Player wählt dynamisch die Qualitätsstufe basierend auf verfügbarer Bandbreite und Pufferfüllung.</p>
+      </div>
+
+      <h2>Selbsttest</h2>
+      <div id="mini-quiz-http"></div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <a href="cdn.html" class="btn btn-secondary">← CDN</a>
+        <a href="srt.html" class="btn btn-primary">SRT →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/questions.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script>
+const container = document.getElementById('mini-quiz-http');
+const qs = shuffleArray(QUESTIONS.filter(q => q.category === 'HTTP Streaming'));
+let current = 0;
+function renderQ() {
+  if(current>=qs.length){container.innerHTML='<div class="info-box success"><div class="info-box-icon">🎉</div><div class="info-box-content"><div class="info-box-title">Alle HTTP Streaming-Fragen beantwortet!</div><a href="../quiz.html" class="btn btn-primary" style="margin-top:0.5rem;">Zur vollen Übungsklausur 🎯</a></div></div>';return;}
+  const q=qs[current];
+  container.innerHTML=`<div class="quiz-question-card"><div class="quiz-question-meta"><span class="quiz-question-number">Frage ${current+1}/${qs.length}</span><span class="quiz-question-category">HTTP Streaming</span></div><div class="quiz-question-text">${q.question}</div><div class="quiz-options">${q.options.map((o,i)=>`<button class="quiz-option" onclick="answer(${i})"><span class="quiz-option-letter">${'ABCD'[i]}</span><span class="quiz-option-text">${o}</span></button>`).join('')}</div><div class="quiz-explanation" id="exp"></div><div class="quiz-controls" id="ctrl" style="display:none;"><button class="btn btn-primary" onclick="next()">Weiter →</button></div></div>`;
+}
+function answer(idx){const q=qs[current];document.querySelectorAll('.quiz-option').forEach(o=>o.disabled=true);const exp=document.getElementById('exp');if(idx===q.correct){document.querySelectorAll('.quiz-option')[idx].classList.add('correct');exp.innerHTML=`<strong>✓ Richtig!</strong> ${q.explanation}`;}else{document.querySelectorAll('.quiz-option')[idx].classList.add('wrong');document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');exp.innerHTML=`<strong>✗ Falsch.</strong> ${q.explanation}`;}exp.classList.add('visible');document.getElementById('ctrl').style.display='flex';}
+function next(){current++;renderQ();}
+renderQ();
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<meta name="chapter-id" content="glas">
+<title>Glasfasertechnik – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <nav class="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="../index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="../quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="../evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="../downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="../forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="../impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="glasfaser.html" class="nav-link active"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Startseite</a> / <span>Glasfasertechnik</span></div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Kapitel 8 · Übertragungsmedien</div>
+        <h1 class="chapter-hero-title">💡 Glasfasertechnik</h1>
+        <p class="chapter-hero-desc">Multimode vs. Singlemode, OM-Klassifizierung, Steckertypen und SFP-Module – die physikalische Basis der IP-Videoübertragung.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:#eef2ff;">🎯</div><div class="card-title">Lernziele</div></div>
+        <ul class="lernziele">
+          <li>Multimode und Singlemode Glasfaser unterscheiden</li>
+          <li>OM1–OM5 und OS1/OS2 Klassifizierung kennen</li>
+          <li>Farbcodes der Glasfaserkabel (türkis = OM3/OM4, neongelb = OS2) kennen</li>
+          <li>Totalreflexion als Prinzip der Lichtleitung erklären</li>
+          <li>Steckertypen und SFP-Module kennen</li>
+        </ul>
+      </div>
+
+      <h2>Grundprinzip: Totalreflexion</h2>
+      <p>Licht wird in der Glasfaser durch <strong>Totalreflexion</strong> geleitet: Der Kern hat einen höheren Brechungsindex als der Mantel. Trifft Licht im Kern unter einem Winkel &gt; kritischer Winkel auf die Grenzfläche, wird es vollständig reflektiert – kein Licht verlässt die Faser.</p>
+
+      <div class="card">
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <div style="flex:0 0 100px;text-align:center;">
+            <div style="background:#fbbf24;height:8px;border-radius:4px;margin-bottom:4px;"></div>
+            <div style="background:#1e293b;height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.75rem;font-weight:700;">Kern (n₁)</div>
+            <div style="background:#fbbf24;height:8px;border-radius:4px;margin-top:4px;"></div>
+          </div>
+          <div style="flex:1;font-size:0.875rem;">
+            <p><strong>Aufbau einer Glasfaser:</strong></p>
+            <ul>
+              <li><strong>Kern (Core):</strong> 9 µm (SM) oder 50/62,5 µm (MM) – leitet das Licht</li>
+              <li><strong>Mantel (Cladding):</strong> 125 µm – niedrigerer Brechungsindex</li>
+              <li><strong>Beschichtung (Coating):</strong> UV-Schutz, mechanischer Schutz</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2>Multimode vs. Singlemode</h2>
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2023 & 2025</div>
+          <p>„Erläutern Sie den Unterschied zwischen OM2 und OS2" / „Erläutern Sie den Unterschied zwischen einer türkisen und einer neongelben Glasfaser"</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card" style="margin:0;border-top:4px solid #06b6d4;">
+          <h4>Multimode (MM)</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Kern: <strong>50 oder 62,5 µm</strong></li>
+            <li>Mehrere Lichtmodi gleichzeitig</li>
+            <li>Wellenlänge: <strong>850 nm / 1310 nm</strong></li>
+            <li>Höhere Dämpfung, geringere Reichweite</li>
+            <li>Typisch: bis 550 m @ 10 Gbit/s</li>
+            <li>Günstiger (LED/VCSEL-Sender)</li>
+            <li>Einsatz: LAN, Gebäudeverkabelung</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0;border-top:4px solid #eab308;">
+          <h4>Singlemode (SM)</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Kern: <strong>9 µm</strong></li>
+            <li>Nur ein Lichtmodus</li>
+            <li>Wellenlänge: <strong>1310 nm / 1550 nm</strong></li>
+            <li>Sehr geringe Dämpfung</li>
+            <li>Reichweite: mehrere km bis 100+ km</li>
+            <li>Teurer (Laser-Sender erforderlich)</li>
+            <li>Einsatz: WAN, Telekommunikation</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>OM-Klassifizierung (Multimode)</h2>
+
+      <table class="data-table">
+        <thead><tr><th>Typ</th><th>Farbe</th><th>Kern</th><th>Reichweite @ 10 Gbit/s</th><th>Besonderheit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>OM1</strong></td><td><span style="background:#ff6600;color:white;padding:0.1rem 0.5rem;border-radius:4px;">Orange</span></td><td>62,5 µm</td><td>bis 33 m</td><td>LED, ältere Netze</td></tr>
+          <tr><td><strong>OM2</strong></td><td><span style="background:#ff6600;color:white;padding:0.1rem 0.5rem;border-radius:4px;">Orange</span></td><td>50 µm</td><td>bis 82 m</td><td>LED-optimiert</td></tr>
+          <tr><td><strong>OM3</strong></td><td><span style="background:#00bcd4;color:white;padding:0.1rem 0.5rem;border-radius:4px;">Türkis</span></td><td>50 µm</td><td>bis 300 m</td><td>VCSEL-laseroptimiert, 850 nm</td></tr>
+          <tr><td><strong>OM4</strong></td><td><span style="background:#9c27b0;color:white;padding:0.1rem 0.5rem;border-radius:4px;">Violett</span></td><td>50 µm</td><td>bis 550 m</td><td>VCSEL-laseroptimiert, 850 nm</td></tr>
+          <tr><td><strong>OM5</strong></td><td><span style="background:#8bc34a;color:white;padding:0.1rem 0.5rem;border-radius:4px;">Limettengrün</span></td><td>50 µm</td><td>ähnl. OM4</td><td>WDM-fähig (850/880/910/940 nm)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>OS-Klassifizierung (Singlemode)</h2>
+
+      <table class="data-table">
+        <thead><tr><th>Typ</th><th>Farbe</th><th>Kern</th><th>Reichweite</th><th>Besonderheit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>OS1</strong></td><td><span style="background:#eab308;color:white;padding:0.1rem 0.5rem;border-radius:4px;">Neongelb</span></td><td>9 µm</td><td>bis 2 km @ 1 Gbit/s</td><td>Für Gebäude, Indoor</td></tr>
+          <tr><td><strong>OS2</strong></td><td><span style="background:#eab308;color:white;padding:0.1rem 0.5rem;border-radius:4px;">Neongelb</span></td><td>9 µm</td><td>bis 10 km @ 10 Gbit/s</td><td>Outdoor-optimiert, geringere Dämpfung</td></tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <div class="key-concept-title">Merksatz für die Klausur</div>
+        <p><strong>Türkis</strong> = OM3/OM4 Multimode (kurze Distanzen, Gebäude, 50 µm Kern, VCSEL 850 nm)</p>
+        <p><strong>Neongelb</strong> = OS2 Singlemode (lange Distanzen, WAN, 9 µm Kern, Laser 1310/1550 nm)</p>
+      </div>
+
+      <h2>Steckertypen</h2>
+      <table class="data-table">
+        <thead><tr><th>Stecker</th><th>Ferrule</th><th>Verschluss</th><th>Einsatz</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LC</strong></td><td>1,25 mm</td><td>Push-Pull</td><td>SFP-Module, Patchfelder, kompakt</td></tr>
+          <tr><td><strong>SC</strong></td><td>2,5 mm</td><td>Push-Pull Snap</td><td>Weit verbreitet, robust</td></tr>
+          <tr><td><strong>E2000</strong></td><td>2,5 mm</td><td>Push-Pull + Staubschutz</td><td>Hochsicherheit, Telekom</td></tr>
+          <tr><td><strong>ST</strong></td><td>2,5 mm</td><td>Bajonett</td><td>Ältere Anlagen</td></tr>
+        </tbody>
+      </table>
+
+      <h2>SFP-Module</h2>
+      <p>SFP (Small Form-factor Pluggable) sind kompakte, austauschbare Transceiver für Netzwerkgeräte:</p>
+      <table class="data-table">
+        <thead><tr><th>Typ</th><th>Bandbreite</th></tr></thead>
+        <tbody>
+          <tr><td>SFP</td><td>1 Gbit/s</td></tr>
+          <tr><td>SFP+</td><td>10 Gbit/s</td></tr>
+          <tr><td>SFP28</td><td>25 Gbit/s</td></tr>
+          <tr><td>QSFP+</td><td>40 Gbit/s</td></tr>
+          <tr><td>QSFP28</td><td>100 Gbit/s</td></tr>
+          <tr><td>QSFP-DD</td><td>400 Gbit/s</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Selbsttest</h2>
+      <div id="mini-quiz-glas"></div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <a href="komprimierung.html" class="btn btn-secondary">← Komprimierung</a>
+        <a href="../quiz.html" class="btn btn-primary">Zur Übungsklausur 🎯</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/questions.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script>
+const container=document.getElementById('mini-quiz-glas');
+const qs=shuffleArray(QUESTIONS.filter(q=>q.category==='Glasfasertechnik'));
+let current=0;
+function renderQ(){if(current>=qs.length){container.innerHTML='<div class="info-box success"><div class="info-box-icon">🎉</div><div class="info-box-content"><div class="info-box-title">Alle Glasfaser-Fragen beantwortet!</div><a href="../quiz.html" class="btn btn-primary" style="margin-top:0.5rem;">Zur vollen Übungsklausur 🎯</a></div></div>';return;}const q=qs[current];container.innerHTML=`<div class="quiz-question-card"><div class="quiz-question-meta"><span class="quiz-question-number">Frage ${current+1}/${qs.length}</span><span class="quiz-question-category">Glasfasertechnik</span></div><div class="quiz-question-text">${q.question}</div><div class="quiz-options">${q.options.map((o,i)=>`<button class="quiz-option" onclick="answer(${i})"><span class="quiz-option-letter">${'ABCD'[i]}</span><span class="quiz-option-text">${o}</span></button>`).join('')}</div><div class="quiz-explanation" id="exp"></div><div class="quiz-controls" id="ctrl" style="display:none;"><button class="btn btn-primary" onclick="next()">Weiter →</button></div></div>`;}
+function answer(idx){const q=qs[current];document.querySelectorAll('.quiz-option').forEach(o=>o.disabled=true);const exp=document.getElementById('exp');if(idx===q.correct){document.querySelectorAll('.quiz-option')[idx].classList.add('correct');exp.innerHTML=`<strong>✓ Richtig!</strong> ${q.explanation}`;}else{document.querySelectorAll('.quiz-option')[idx].classList.add('wrong');document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');exp.innerHTML=`<strong>✗ Falsch.</strong> ${q.explanation}`;}exp.classList.add('visible');document.getElementById('ctrl').style.display='flex';}
+function next(){current++;renderQ();}
+renderQ();
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<title>Kontakt – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; margin-bottom:1.5rem; }
+.contact-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; gap:0.75rem; }
+.contact-card-icon { font-size:2rem; line-height:1; }
+.contact-card-title { font-size:1.05rem; font-weight:700; color:var(--hsmw-dark); }
+.contact-card-desc { font-size:0.875rem; color:#64748b; line-height:1.5; }
+.forum-form { display:flex; flex-direction:column; gap:0.75rem; }
+.forum-form label { font-size:0.85rem; font-weight:600; color:var(--hsmw-dark); }
+.forum-form input, .forum-form select, .forum-form textarea {
+  width:100%; padding:0.65rem 0.875rem; border:1.5px solid var(--border);
+  border-radius:8px; font-size:0.9rem; font-family:inherit;
+  background:#f8fafc; color:var(--hsmw-dark); box-sizing:border-box;
+  transition:border-color 0.15s;
+}
+.forum-form input:focus, .forum-form select:focus, .forum-form textarea:focus {
+  outline:none; border-color:var(--hsmw-blue); background:#fff;
+}
+.forum-form textarea { min-height:120px; resize:vertical; }
+.qr-wrapper { display:flex; flex-direction:column; align-items:center; gap:0.75rem; }
+#whatsapp-qr canvas, #whatsapp-qr img { border-radius:8px; border:3px solid #25D366; }
+.whatsapp-btn {
+  display:inline-flex; align-items:center; gap:0.5rem; padding:0.65rem 1.25rem;
+  background:#25D366; color:white; border-radius:8px; text-decoration:none;
+  font-weight:700; font-size:0.9rem; transition:background 0.15s;
+}
+.whatsapp-btn:hover { background:#1ebe5d; }
+.faq-item { border-bottom:1px solid var(--border); padding:0.75rem 0; }
+.faq-question { font-weight:600; color:var(--hsmw-dark); cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+.faq-answer { font-size:0.875rem; color:#475569; line-height:1.6; padding-top:0.5rem; display:none; }
+.faq-answer.open { display:block; }
+.faq-question .faq-icon { transition:transform 0.2s; font-style:normal; }
+.faq-question.active .faq-icon { transform:rotate(45deg); }
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="forum.html" class="nav-link active"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="kapitel/mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="kapitel/cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="kapitel/http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="kapitel/srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="kapitel/smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="kapitel/sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="kapitel/komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="kapitel/glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="index.html">Startseite</a> / <span>Kontakt</span></div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Modul H.74639 · Hochschule Mittweida</div>
+        <h1 class="chapter-hero-title">💬 Kontakt</h1>
+        <p class="chapter-hero-desc">Fragen zur Vorlesung, zum Stoff oder zur Klausur? Hier kannst du direkt Kontakt aufnehmen.</p>
+      </div>
+
+      <!-- Kontakt-Karten -->
+      <div class="contact-grid">
+
+        <!-- Direktkontakt -->
+        <div class="contact-card">
+          <div class="contact-card-icon">📬</div>
+          <div class="contact-card-title">Direktkontakt</div>
+          <div class="contact-card-desc">Du erreichst den Dozenten direkt per E-Mail oder WhatsApp.</div>
+
+          <!-- E-Mail (zusammengesetzt per JS, kein Klartext im HTML) -->
+          <div>
+            <div style="font-size:0.8rem;color:#64748b;margin-bottom:0.4rem;">E-Mail-Adresse:</div>
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span id="email-display" style="font-family:monospace;background:#f1f5f9;padding:0.4rem 0.75rem;border-radius:6px;font-size:0.9rem;color:var(--hsmw-dark);">Wird geladen…</span>
+              <button onclick="copyEmail()" class="btn btn-secondary" style="padding:0.4rem 0.75rem;font-size:0.8rem;">Kopieren</button>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:0.75rem;">
+            <div style="font-size:0.8rem;color:#64748b;margin-bottom:0.75rem;">WhatsApp – scanne den QR-Code oder tippe auf den Button:</div>
+            <div class="qr-wrapper">
+              <div id="whatsapp-qr"></div>
+              <a id="wa-link" href="#" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.524 5.843L.057 23.143c-.083.298.018.619.264.812.17.132.37.197.572.197.083 0 .166-.011.246-.034l5.503-1.493C8.184 23.517 10.064 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.698-.502-5.267-1.453l-.372-.222-3.863 1.049 1.009-3.738-.241-.385C2.533 15.705 2 13.902 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                WhatsApp öffnen
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ -->
+      <h2>Häufig gestellte Fragen</h2>
+      <div class="card">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Wann ist die nächste Klausur? <i class="faq-icon">+</i></div>
+          <div class="faq-answer">Die Klausurtermine werden im HSMW-Prüfungsportal bekannt gegeben. Tipp: Übungsklausur auf dieser Seite regelmäßig durcharbeiten – besonders die SNG-Rechenaufgaben.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Welche Formelsammlung ist in der Klausur erlaubt? <i class="faq-icon">+</i></div>
+          <div class="faq-answer">Die genauen Hilfsmittel werden in der Vorlesung bekannt gegeben. Typischerweise: Taschenrechner erlaubt, keine Unterlagen. Die Azimuth- und L-Band-Formeln sollten auswendig bekannt sein.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Wie viele Punkte brauche ich zum Bestehen? <i class="faq-icon">+</i></div>
+          <div class="faq-answer">Die Klausur hat 25 Punkte gesamt. Zum Bestehen sind in der Regel 50 % (13 Punkte) notwendig. Die Gewichtung der einzelnen Aufgaben variiert pro Jahrgang.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Welche Themen sind am wichtigsten? <i class="faq-icon">+</i></div>
+          <div class="faq-answer">Laut Klausuranalyse 2023–2025: SNG (Azimuth, L-Band, Polarisation), MPEG-TS (PAT/PMT/PCR), CDN (Anycast), SRT (Modi, ARQ/FEC), SMPTE ST 2110 / PTP / NMOS. Glasfaser (Farbcodes OM/OS) wird fast jedes Jahr gefragt.</div>
+        </div>
+        <div class="faq-item" style="border-bottom:none;">
+          <div class="faq-question" onclick="toggleFaq(this)">Gibt es eine offizielle Formelsammlung für SNG-Berechnungen? <i class="faq-icon">+</i></div>
+          <div class="faq-answer">Azimuth: Standort (°E) + 180° − Satellitenposition (°E). L-Band-Umrechnung: Downlink-Frequenz − LO-Frequenz (9,75 GHz für Low-Band, 10,6 GHz für High-Band). Diese Formeln sind in jedem SNG-Kapitel auf dieser Seite erklärt.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/qrcode.min.js"></script>
+<script src="assets/js/nav.js"></script>
+<script>
+// E-Mail aus Bestandteilen zusammensetzen – verhindert Harvesting durch Bots
+(function() {
+  const u = 'mathy', d = 'hs-mittweida.de';
+  const addr = u + '@' + d;
+  const el = document.getElementById('email-display');
+  if (el) el.textContent = addr;
+  const link = document.getElementById('wa-link');
+  // WhatsApp-Nummer (keine direkte Exposition im HTML-Quelltext)
+  const n = ['49','152','22550459'].join('');
+  if (link) link.href = 'https://wa.me/' + n;
+  // QR-Code generieren
+  const qrEl = document.getElementById('whatsapp-qr');
+  if (qrEl && typeof QRCode !== 'undefined') {
+    new QRCode(qrEl, {
+      text: 'https://wa.me/' + n,
+      width: 180,
+      height: 180,
+      colorDark: '#128C7E',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+})();
+
+function copyEmail() {
+  const u = 'mathy', d = 'hs-mittweida.de';
+  navigator.clipboard.writeText(u + '@' + d).then(function() {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = 'Kopiert ✓';
+    setTimeout(function() { btn.textContent = orig; }, 2000);
+  });
+}
+
+// FAQ Toggle
+function toggleFaq(el) {
+  const answer = el.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    el.classList.add('active');
+  }
+}
+</script>
+</body>
+</html>

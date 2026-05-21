@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<title>Programmübertragungstechnik – Lernportal</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html" class="nav-link active"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur <span class="nav-badge">57 Fragen</span></a>
+      <a href="evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="kapitel/mpeg-ts.html" class="nav-link" data-chapter-id="mpeg-ts"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="kapitel/cdn.html" class="nav-link" data-chapter-id="cdn"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="kapitel/http-streaming.html" class="nav-link" data-chapter-id="http"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="kapitel/srt.html" class="nav-link" data-chapter-id="srt"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="kapitel/smpte-2110.html" class="nav-link" data-chapter-id="smpte"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="kapitel/sng.html" class="nav-link" data-chapter-id="sng"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="kapitel/komprimierung.html" class="nav-link" data-chapter-id="komp"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="kapitel/glasfaser.html" class="nav-link" data-chapter-id="glas"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><span>Startseite</span></div>
+      <div class="topbar-right">
+        <span class="progress-pill">0/8 Kapitel</span>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-label">Modul H.74639 · Hochschule Mittweida</div>
+        <h1 class="hero-title">Programmübertragungstechnik</h1>
+        <p class="hero-subtitle">Interaktives Lernportal zur Klausurvorbereitung – alle Themen, echte Prüfungsfragen und interaktive Übungsklausuren.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="hero-stat-value">8</span><span class="hero-stat-label">Kapitel</span></div>
+          <div class="hero-stat"><span class="hero-stat-value">57</span><span class="hero-stat-label">Übungsfragen</span></div>
+          <div class="hero-stat"><span class="hero-stat-value">3</span><span class="hero-stat-label">Klausurjahrgänge</span></div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;">
+        <a href="quiz.html" class="btn btn-primary btn-lg">🎯 Zur Übungsklausur</a>
+        <a href="kapitel/mpeg-ts.html" class="btn btn-secondary btn-lg">📖 Mit MPEG-TS beginnen</a>
+      </div>
+
+      <!-- Chapter Grid -->
+      <h2 style="margin-top:0;">Kapitel im Überblick</h2>
+
+      <div class="chapter-grid">
+
+        <a href="kapitel/mpeg-ts.html" class="chapter-card theme-mpegts">
+          <div class="chapter-card-icon">📦</div>
+          <div class="chapter-card-title">MPEG-TS</div>
+          <div class="chapter-card-desc">MPEG Transportstrom – Aufbau, PIDs, PAT, PMT, PCR, SDT. Grundlage für DVB-T/S/C und professionelle Videoübertragung.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">9 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="kapitel/cdn.html" class="chapter-card theme-cdn">
+          <div class="chapter-card-icon">🌐</div>
+          <div class="chapter-card-title">CDN</div>
+          <div class="chapter-card-desc">Content Delivery Networks – Anycast, DNS-Geolokalisierung, Edge-Server, PoP-Konzept und Caching-Strategien.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">4 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="kapitel/http-streaming.html" class="chapter-card theme-http">
+          <div class="chapter-card-icon">▶️</div>
+          <div class="chapter-card-title">HTTP Streaming</div>
+          <div class="chapter-card-desc">HLS, MPEG-DASH, adaptives Bitrate-Streaming, Latenz, Vergleich RTMP vs. HTTP. Low-Latency-Konzepte.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">5 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="kapitel/srt.html" class="chapter-card theme-srt">
+          <div class="chapter-card-icon">🔒</div>
+          <div class="chapter-card-title">SRT</div>
+          <div class="chapter-card-desc">Secure Reliable Transport – Caller/Listener/Rendezvous-Modi, ARQ, FEC, Verschlüsselung, Latenz-Einstellung.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">6 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="kapitel/smpte-2110.html" class="chapter-card theme-smpte">
+          <div class="chapter-card-icon">🎬</div>
+          <div class="chapter-card-title">SMPTE ST 2110</div>
+          <div class="chapter-card-desc">IP-basierte Produktion – ST 2110-20/30/40, PTP-Synchronisation, NMOS IS-04/IS-05/IS-07, Paketabstände, Wireshark-Analyse.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">11 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="kapitel/sng.html" class="chapter-card theme-sng">
+          <div class="chapter-card-icon">🛰️</div>
+          <div class="chapter-card-title">SNG</div>
+          <div class="chapter-card-desc">Satellite News Gathering – Ku-Band, OMT, HPA, LNB, Azimuth-Berechnung, Frequenzumrechnung, Polarisation.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">10 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="kapitel/komprimierung.html" class="chapter-card theme-komprimierung">
+          <div class="chapter-card-icon">🗜️</div>
+          <div class="chapter-card-title">Komprimierung</div>
+          <div class="chapter-card-desc">I/P/B-Frames, Long GOP, DCT & Basisbilder, Quantisierung, Huffmann, Zig-Zag-Scan, Farbsubsampling, Intra-Codecs.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">6 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="kapitel/glasfaser.html" class="chapter-card theme-glasfaser">
+          <div class="chapter-card-icon">💡</div>
+          <div class="chapter-card-title">Glasfasertechnik</div>
+          <div class="chapter-card-desc">Multimode vs. Singlemode, OM1–OM5, OS1/OS2, Steckertypen, SFP-Module, Wellenlängen, Totalreflexion.</div>
+          <div class="chapter-card-meta">
+            <span class="chapter-card-tag">3 Übungsfragen</span>
+            <span>→</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Exam Info -->
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-header">
+          <div class="card-icon" style="background:#fdf4ff;font-size:1.3rem;">📋</div>
+          <div>
+            <div class="card-title">Klausur-Informationen</div>
+            <div class="card-meta">Modulprüfung Programmübertragungstechnik (H.74639)</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <h4>Prüfungsformat</h4>
+            <ul>
+              <li>Offene Fragen (keine Multiple Choice)</li>
+              <li>25 Punkte gesamt</li>
+              <li>Taschenrechner erlaubt</li>
+              <li>Ca. 10–11 Aufgaben</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Schwerpunktthemen</h4>
+            <ul>
+              <li>SNG – Aufbau, Frequenzen, Berechnungen</li>
+              <li>MPEG-TS – PAT, PMT, PCR, PID</li>
+              <li>CDN – Anycast, DNS, Geolokalisierung</li>
+              <li>SRT – Modi, Fehlermechanismen</li>
+              <li>SMPTE ST 2110 / NMOS</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-box exam" style="margin-top:0.5rem;">
+          <div class="info-box-icon">💡</div>
+          <div class="info-box-content">
+            <div class="info-box-title">Tipp: Echte Klausurfragen</div>
+            <p>Die Übungsklausur enthält Fragen aus den echten Klausuren von 2023, 2024 und 2025. Besonders wichtig: Rechenaufgaben (Azimuth, L-Band-Umrechnung) und Strukturfragen (DVB-T Empfangsprozess).</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

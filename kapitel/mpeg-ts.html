@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<meta name="chapter-id" content="mpeg-ts">
+<title>MPEG-TS – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+
+  <nav class="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="../index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="../quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="../evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="../downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="../forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="../impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="mpeg-ts.html" class="nav-link active"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb">
+        <a href="../index.html">Startseite</a> / <span>MPEG-TS</span>
+      </div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Kapitel 1 · Grundlagen</div>
+        <h1 class="chapter-hero-title">📦 MPEG Transportstrom (MPEG-TS)</h1>
+        <p class="chapter-hero-desc">Der MPEG-Transportstrom ist das Herzstück der digitalen Fernsehübertragung – von DVB-T über Satellit bis zur IP-Übertragung.</p>
+      </div>
+
+      <!-- Lernziele -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#f3e8ff;">🎯</div>
+          <div class="card-title">Lernziele</div>
+        </div>
+        <ul class="lernziele">
+          <li>Aufbau und Struktur eines MPEG-TS-Pakets erklären</li>
+          <li>PAT, PMT, PCR, PID und SDT definieren und deren Funktion erläutern</li>
+          <li>Den Empfangsprozess eines DVB-T-Receivers Schritt für Schritt beschreiben</li>
+          <li>Paketgröße und Sync Byte nennen</li>
+          <li>Reservierte PIDs kennen (PAT=0, Null-Paket=8191)</li>
+        </ul>
+      </div>
+
+      <!-- Einführung -->
+      <h2>Was ist der MPEG-Transportstrom?</h2>
+      <p>Der MPEG-Transportstrom (MPEG-TS, auch <em>Transport Stream</em> oder TS) ist ein standardisiertes digitales Container-Format zur Übertragung von Audio-, Video- und anderen Daten. Er ist in der <strong>MPEG-2-Spezifikation (ISO/IEC 13818-1)</strong> definiert und bildet die Grundlage für:</p>
+      <ul>
+        <li><strong>DVB-T/T2</strong> (terrestrisches Digitalfernsehen)</li>
+        <li><strong>DVB-S/S2</strong> (Satelliten-Digitalfernsehen)</li>
+        <li><strong>DVB-C</strong> (Kabel-Digitalfernsehen)</li>
+        <li>Professionelle IP-Videoübertragung (UDP/RTP)</li>
+      </ul>
+
+      <!-- Paketstruktur -->
+      <h2>Paketstruktur</h2>
+      <p>Jedes MPEG-TS-Paket ist exakt <strong>188 Bytes</strong> groß – immer, ausnahmslos:</p>
+
+      <div class="packet-diagram">
+        <div class="packet-field" style="background:#4f46e5;flex:0 0 60px;">
+          <div class="packet-field-name">Sync Byte</div>
+          <div class="packet-field-size">1 Byte (0x47)</div>
+        </div>
+        <div class="packet-field" style="background:#0891b2;flex:0 0 80px;">
+          <div class="packet-field-name">Header-Flags</div>
+          <div class="packet-field-size">3 Bytes</div>
+        </div>
+        <div class="packet-field" style="background:#0f172a;flex:1;">
+          <div class="packet-field-name">Payload (Nutzdaten)</div>
+          <div class="packet-field-size">184 Bytes</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-header">
+          <div class="card-icon" style="background:#ede9fe;font-size:1rem;">📋</div>
+          <div class="card-title">Header-Felder (4 Bytes gesamt)</div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Feld</th><th>Größe</th><th>Wert / Bedeutung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Sync Byte</strong></td><td>8 Bit</td><td><code>0x47</code> – immer, kennzeichnet Paketbeginn</td></tr>
+            <tr><td><strong>Transport Error Indicator</strong></td><td>1 Bit</td><td>1 = Übertragungsfehler im Paket</td></tr>
+            <tr><td><strong>Payload Unit Start Indicator</strong></td><td>1 Bit</td><td>1 = Beginn eines neuen PES-Pakets oder einer Tabelle</td></tr>
+            <tr><td><strong>Transport Priority</strong></td><td>1 Bit</td><td>1 = hohes Prioritätspaket</td></tr>
+            <tr><td><strong>PID</strong></td><td>13 Bit</td><td>Paket-Identifikator (0x0000–0x1FFF)</td></tr>
+            <tr><td><strong>Scrambling Control</strong></td><td>2 Bit</td><td>00 = unverschlüsselt</td></tr>
+            <tr><td><strong>Adaptation Field Control</strong></td><td>2 Bit</td><td>Gibt an, ob Adaptation Field / Payload vorhanden</td></tr>
+            <tr><td><strong>Continuity Counter</strong></td><td>4 Bit</td><td>0–15, wird pro PID hochgezählt (Fehlerdetekton)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PID -->
+      <h2>PID – Packet Identifier</h2>
+      <p>Der <strong>PID (Packet Identifier)</strong> ist ein 13-Bit-Feld im MPEG-TS-Header. Er identifiziert, welchem Datenstrom ein Paket angehört:</p>
+
+      <table class="data-table">
+        <thead><tr><th>PID</th><th>Verwendung</th></tr></thead>
+        <tbody>
+          <tr><td><code>0x0000 (0)</code></td><td><strong>PAT</strong> – Program Association Table (immer hier)</td></tr>
+          <tr><td><code>0x0001 (1)</code></td><td>CAT – Conditional Access Table</td></tr>
+          <tr><td><code>0x0002 (2)</code></td><td>TSDT – Transport Stream Description Table</td></tr>
+          <tr><td><code>0x0010 (16)</code></td><td>NIT – Network Information Table (DVB)</td></tr>
+          <tr><td><code>0x0011 (17)</code></td><td>SDT/BAT – Service Description Table</td></tr>
+          <tr><td><code>0x0012 (18)</code></td><td>EIT – Event Information Table (EPG)</td></tr>
+          <tr><td><code>0x0013–0x1FFE</code></td><td>Frei vergeben (Video, Audio, PMT, etc.)</td></tr>
+          <tr><td><code>0x1FFF (8191)</code></td><td><strong>Null-Paket</strong> – Füllpaket (keine Nutzlast)</td></tr>
+        </tbody>
+      </table>
+
+      <!-- PAT PMT PCR SDT -->
+      <h2>Die wichtigsten Tabellen</h2>
+
+      <div class="info-box tip">
+        <div class="info-box-icon">💡</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Merksatz für die Klausur</div>
+          <p><strong>PAT → PMT → Video/Audio-PID</strong> – So findet jeder DVB-Receiver seinen Kanal. Immer in dieser Reihenfolge!</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <ul class="def-list">
+          <li>
+            <span class="def-term">PAT (PID 0)</span>
+            <span><strong>Program Association Table</strong> – Enthält eine Liste aller Programme im Transportstrom und für jedes Programm die PID der zugehörigen PMT. Startpunkt für jeden Receiver.</span>
+          </li>
+          <li>
+            <span class="def-term">PMT</span>
+            <span><strong>Program Map Table</strong> – Enthält alle Elementarströme (Video-PID, Audio-PIDs, PCR-PID, Untertitel-PID etc.) für ein einzelnes Programm. Jedes Programm hat eine eigene PMT.</span>
+          </li>
+          <li>
+            <span class="def-term">PCR</span>
+            <span><strong>Program Clock Reference</strong> – Zeitstempel, der regelmäßig (mind. alle 100 ms) in bestimmten Paketen mitgesendet wird. Der Receiver nutzt ihn, um seinen internen Systemtakt (STC) zu synchronisieren – Grundlage für A/V-Lippensynchronität.</span>
+          </li>
+          <li>
+            <span class="def-term">PID</span>
+            <span><strong>Packet Identifier</strong> – 13-Bit-Kennung im Header jedes Pakets. Ordnet das Paket einem bestimmten Datenstrom zu (Video, Audio, Tabelle, PCR, etc.).</span>
+          </li>
+          <li>
+            <span class="def-term">SDT</span>
+            <span><strong>Service Description Table</strong> – Teil der DVB-SI-Tabellen. Enthält Dienstnamen, Diensttyp (Fernsehen/Radio) und weitere Metadaten der Programme. PID 17 (0x0011).</span>
+          </li>
+          <li>
+            <span class="def-term">EIT</span>
+            <span><strong>Event Information Table</strong> – Grundlage des EPG (Elektronischer Programmführer). Enthält Programminformationen wie Titel, Beschreibung, Start-/Endzeit.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- DVB-T Empfangsprozess -->
+      <h2>DVB-T Empfangsprozess – Schritt für Schritt</h2>
+      <p>Dies ist eine häufige Klausurfrage! Beschreibe den Prozess, wie ein DVB-T-Receiver die ARD findet:</p>
+
+      <div class="card">
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <div style="display:flex;align-items:center;gap:1rem;padding:0.75rem;background:#f8fafc;border-radius:8px;border-left:3px solid #4f46e5;">
+            <span style="font-size:1.5rem;font-weight:900;color:#4f46e5;width:30px;text-align:center;">1</span>
+            <div><strong>Sync Byte finden</strong><br><small style="color:#64748b;">Receiver sucht nach dem Byte 0x47 zur Paketsynchronisation</small></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;padding:0.75rem;background:#f8fafc;border-radius:8px;border-left:3px solid #0891b2;">
+            <span style="font-size:1.5rem;font-weight:900;color:#0891b2;width:30px;text-align:center;">2</span>
+            <div><strong>PAT lesen (PID 0)</strong><br><small style="color:#64748b;">Enthält Liste aller Programme mit der PID ihrer PMT</small></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;padding:0.75rem;background:#f8fafc;border-radius:8px;border-left:3px solid #16a34a;">
+            <span style="font-size:1.5rem;font-weight:900;color:#16a34a;width:30px;text-align:center;">3</span>
+            <div><strong>PMT der ARD lesen</strong><br><small style="color:#64748b;">Aus der PAT die PMT-PID der ARD ermitteln und PMT lesen</small></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;padding:0.75rem;background:#f8fafc;border-radius:8px;border-left:3px solid #d97706;">
+            <span style="font-size:1.5rem;font-weight:900;color:#d97706;width:30px;text-align:center;">4</span>
+            <div><strong>Video-PID und Audio-PID extrahieren</strong><br><small style="color:#64748b;">Die PMT liefert alle PIDs für Video (z.B. H.264), Audio (z.B. AAC/AC3), Untertitel</small></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;padding:0.75rem;background:#f8fafc;border-radius:8px;border-left:3px solid #dc2626;">
+            <span style="font-size:1.5rem;font-weight:900;color:#dc2626;width:30px;text-align:center;">5</span>
+            <div><strong>PCR synchronisieren + Dekodieren</strong><br><small style="color:#64748b;">PCR-Zeitstempel für Systemtakt, dann Video und Audio dekodieren und synchron ausgeben</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2024 & 2025</div>
+          <p><em>„Wie geht ein DVB-T Receiver bei dem Decodieren/Empfangen eines Programms vor? Sie wollen einen MPEG-TS empfangen, in dem die ARD zu finden sein soll."</em></p>
+          <p><strong>Musterantwort:</strong> Sync Byte → PAT (PID 0) → PMT (PID aus PAT) → Verweis auf Video- und Audiospuren (PIDs) → Dekodierung.</p>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz -->
+      <h2>Selbsttest</h2>
+      <div id="mini-quiz-mpegts"></div>
+
+      <!-- Navigation -->
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <a href="../index.html" class="btn btn-secondary">← Startseite</a>
+        <a href="cdn.html" class="btn btn-primary">CDN →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/questions.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script>
+// Mini Quiz für diese Seite
+const container = document.getElementById('mini-quiz-mpegts');
+const qs = QUESTIONS.filter(q => q.category === 'MPEG-TS').slice(0, 3);
+let current = 0, answered = 0;
+
+function renderQ() {
+  const q = qs[current];
+  container.innerHTML = `
+    <div class="quiz-question-card">
+      <div class="quiz-question-meta">
+        <span class="quiz-question-number">Frage ${current+1} / ${qs.length}</span>
+        <span class="quiz-question-category">MPEG-TS</span>
+      </div>
+      <div class="quiz-question-text">${q.question}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt,i) => `
+          <button class="quiz-option" data-idx="${i}" onclick="answer(${i})">
+            <span class="quiz-option-letter">${'ABCD'[i]}</span>
+            <span class="quiz-option-text">${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="quiz-explanation" id="exp"></div>
+      <div class="quiz-controls" id="ctrl" style="display:none;">
+        ${current < qs.length-1 ? `<button class="btn btn-primary" onclick="next()">Nächste Frage →</button>` : `<a href="../quiz.html" class="btn btn-primary">Zur vollen Übungsklausur 🎯</a>`}
+      </div>
+    </div>`;
+}
+
+function answer(idx) {
+  const q = qs[current];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+  const exp = document.getElementById('exp');
+  if (idx === q.correct) {
+    opts[idx].classList.add('correct');
+    exp.innerHTML = `<strong>✓ Richtig!</strong> ${q.explanation}`;
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.correct].classList.add('correct');
+    exp.innerHTML = `<strong>✗ Leider falsch.</strong> ${q.explanation}`;
+  }
+  exp.classList.add('visible');
+  document.getElementById('ctrl').style.display = 'flex';
+}
+
+function next() { current++; renderQ(); }
+
+renderQ();
+</script>
+</body>
+</html>

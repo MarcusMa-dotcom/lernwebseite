@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<title>Lehrveranstaltungsevaluation – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* ── Evaluation-spezifische Stile ──────────────────────────── */
+.eval-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.eval-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 2px solid var(--primary-xlight);
+}
+.eval-section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.eval-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--hsmw-dark);
+}
+.eval-q {
+  margin-bottom: 1.75rem;
+}
+.eval-q:last-child { margin-bottom: 0; }
+.eval-q-label {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+  font-size: 0.975rem;
+}
+.eval-q-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Likert-Tabelle */
+.eval-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.eval-table thead th {
+  background: var(--hsmw-dark);
+  color: #fff;
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.eval-table thead th:first-child {
+  text-align: left;
+  min-width: 180px;
+  padding-left: 0.875rem;
+}
+.eval-table tbody tr:nth-child(odd) { background: var(--bg); }
+.eval-table tbody tr:nth-child(even) { background: var(--bg-card); }
+.eval-table tbody tr:hover { background: var(--primary-xlight); }
+.eval-table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.eval-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  padding-left: 0.875rem;
+  color: var(--text);
+}
+.eval-table input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Radio/Checkbox Options */
+.eval-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.eval-options.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.eval-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+.eval-option:hover {
+  background: var(--primary-xlight);
+  border-color: var(--primary);
+}
+.eval-option input { margin-top: 0.15rem; accent-color: var(--primary); flex-shrink: 0; }
+.eval-option input:checked + span { color: var(--primary); font-weight: 600; }
+
+/* Textarea */
+.eval-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  resize: vertical;
+  min-height: 90px;
+  background: var(--bg-card);
+  transition: border-color var(--transition);
+}
+.eval-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(42,107,183,0.15);
+}
+
+/* Status-Karten */
+.eval-state {
+  display: none;
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+.eval-state.active { display: block; }
+.eval-state-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.eval-state h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--hsmw-dark);
+}
+
+/* Progress-Leiste */
+.eval-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.eval-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.eval-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.eval-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.eval-anon-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur <span class="nav-badge">57 Fragen</span></a>
+      <a href="evaluation.html" class="nav-link active"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="kapitel/mpeg-ts.html" class="nav-link" data-chapter-id="mpeg-ts"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="kapitel/cdn.html" class="nav-link" data-chapter-id="cdn"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="kapitel/http-streaming.html" class="nav-link" data-chapter-id="http"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="kapitel/srt.html" class="nav-link" data-chapter-id="srt"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="kapitel/smpte-2110.html" class="nav-link" data-chapter-id="smpte"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="kapitel/sng.html" class="nav-link" data-chapter-id="sng"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="kapitel/komprimierung.html" class="nav-link" data-chapter-id="komp"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="kapitel/glasfaser.html" class="nav-link" data-chapter-id="glas"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><span>Evaluation</span></div>
+      <div class="topbar-right">
+        <span class="progress-pill">0/8 Kapitel</span>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Already submitted state -->
+      <div class="eval-state" id="state-done">
+        <span class="eval-state-icon">✅</span>
+        <h2>Danke für Ihre Teilnahme!</h2>
+        <p style="color:var(--text-muted);max-width:480px;margin:0 auto 1.5rem;">Sie haben die Evaluation bereits ausgefüllt. Ihre Antworten wurden anonym gespeichert.</p>
+        <a href="index.html" class="btn btn-primary">Zurück zur Startseite</a>
+      </div>
+
+      <!-- Loading state -->
+      <div class="eval-state active" id="state-loading">
+        <span class="eval-state-icon">⏳</span>
+        <h2>Lädt…</h2>
+        <p style="color:var(--text-muted);">Evaluation wird initialisiert.</p>
+      </div>
+
+      <!-- Success state -->
+      <div class="eval-state" id="state-success">
+        <span class="eval-state-icon">🎉</span>
+        <h2>Vielen Dank!</h2>
+        <p style="color:var(--text-muted);max-width:520px;margin:0 auto 1.5rem;">Ihre Rückmeldung wurde vollständig und anonym gespeichert. Das Feedback hilft dabei, die Lehrveranstaltung kontinuierlich zu verbessern.</p>
+        <a href="index.html" class="btn btn-primary">Zurück zur Startseite</a>
+      </div>
+
+      <!-- Error state -->
+      <div class="eval-state" id="state-error">
+        <span class="eval-state-icon">⚠️</span>
+        <h2>Verbindungsfehler</h2>
+        <p style="color:var(--text-muted);max-width:480px;margin:0 auto 1.5rem;" id="error-msg">Die Evaluation konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.</p>
+        <button class="btn btn-primary" onclick="showForm()">Erneut versuchen</button>
+      </div>
+
+      <!-- The Form -->
+      <div id="state-form" style="display:none;">
+
+        <div class="hero" style="padding:1.5rem;margin-bottom:1.5rem;">
+          <div class="hero-label">Modul H.74639 · Hochschule Mittweida</div>
+          <h1 class="hero-title" style="font-size:1.75rem;">Lehrveranstaltungsevaluation</h1>
+          <p class="hero-subtitle">Alle Angaben sind freiwillig und vollständig anonym. Die Auswertung ist nur für den Dozenten sichtbar.</p>
+        </div>
+
+        <div class="eval-progress">
+          <span id="progress-text">0 / 20 Fragen beantwortet</span>
+          <div class="eval-progress-bar"><div class="eval-progress-fill" id="progress-fill"></div></div>
+        </div>
+
+        <form id="eval-form" novalidate>
+
+          <!-- ── Abschnitt 1: Gesamteindruck ─────────────────── -->
+          <div class="eval-section">
+            <div class="eval-section-header">
+              <span class="eval-section-num">1</span>
+              <span class="eval-section-title">Gesamteindruck der Lehrveranstaltung</span>
+            </div>
+
+            <!-- Q01 -->
+            <div class="eval-q" id="q-q01">
+              <div class="eval-q-label">F1 – Wie bewerten Sie die folgenden Aspekte der Lehrveranstaltung?</div>
+              <div class="eval-q-hint">Bewerten Sie jeden Punkt auf einer Skala von „Stimme voll zu" bis „Stimme gar nicht zu".</div>
+              <div class="eval-table-wrap">
+                <table class="eval-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Stimme voll zu</th>
+                      <th>Stimme zu</th>
+                      <th>Neutral</th>
+                      <th>Stimme nicht zu</th>
+                      <th>Gar nicht</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Struktur und Gliederung waren klar und nachvollziehbar</td>
+                      <td><input type="radio" name="q01_struktur" value="5" data-q="q01_struktur"></td>
+                      <td><input type="radio" name="q01_struktur" value="4" data-q="q01_struktur"></td>
+                      <td><input type="radio" name="q01_struktur" value="3" data-q="q01_struktur"></td>
+                      <td><input type="radio" name="q01_struktur" value="2" data-q="q01_struktur"></td>
+                      <td><input type="radio" name="q01_struktur" value="1" data-q="q01_struktur"></td>
+                    </tr>
+                    <tr>
+                      <td>Das Lerntempo war angemessen</td>
+                      <td><input type="radio" name="q01_tempo" value="5" data-q="q01_tempo"></td>
+                      <td><input type="radio" name="q01_tempo" value="4" data-q="q01_tempo"></td>
+                      <td><input type="radio" name="q01_tempo" value="3" data-q="q01_tempo"></td>
+                      <td><input type="radio" name="q01_tempo" value="2" data-q="q01_tempo"></td>
+                      <td><input type="radio" name="q01_tempo" value="1" data-q="q01_tempo"></td>
+                    </tr>
+                    <tr>
+                      <td>Die Themenwahl war relevant und praxisnah</td>
+                      <td><input type="radio" name="q01_themenwahl" value="5" data-q="q01_themenwahl"></td>
+                      <td><input type="radio" name="q01_themenwahl" value="4" data-q="q01_themenwahl"></td>
+                      <td><input type="radio" name="q01_themenwahl" value="3" data-q="q01_themenwahl"></td>
+                      <td><input type="radio" name="q01_themenwahl" value="2" data-q="q01_themenwahl"></td>
+                      <td><input type="radio" name="q01_themenwahl" value="1" data-q="q01_themenwahl"></td>
+                    </tr>
+                    <tr>
+                      <td>Die Inhalte waren gut verständlich erklärt</td>
+                      <td><input type="radio" name="q01_verstaendlichkeit" value="5" data-q="q01_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q01_verstaendlichkeit" value="4" data-q="q01_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q01_verstaendlichkeit" value="3" data-q="q01_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q01_verstaendlichkeit" value="2" data-q="q01_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q01_verstaendlichkeit" value="1" data-q="q01_verstaendlichkeit"></td>
+                    </tr>
+                    <tr>
+                      <td>Die inhaltliche Tiefe war ausreichend für die Klausur</td>
+                      <td><input type="radio" name="q01_tiefe" value="5" data-q="q01_tiefe"></td>
+                      <td><input type="radio" name="q01_tiefe" value="4" data-q="q01_tiefe"></td>
+                      <td><input type="radio" name="q01_tiefe" value="3" data-q="q01_tiefe"></td>
+                      <td><input type="radio" name="q01_tiefe" value="2" data-q="q01_tiefe"></td>
+                      <td><input type="radio" name="q01_tiefe" value="1" data-q="q01_tiefe"></td>
+                    </tr>
+                    <tr>
+                      <td>Die Lehrveranstaltung hat mein Interesse am Fach geweckt</td>
+                      <td><input type="radio" name="q01_interesse" value="5" data-q="q01_interesse"></td>
+                      <td><input type="radio" name="q01_interesse" value="4" data-q="q01_interesse"></td>
+                      <td><input type="radio" name="q01_interesse" value="3" data-q="q01_interesse"></td>
+                      <td><input type="radio" name="q01_interesse" value="2" data-q="q01_interesse"></td>
+                      <td><input type="radio" name="q01_interesse" value="1" data-q="q01_interesse"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Q02 -->
+            <div class="eval-q" id="q-q02">
+              <div class="eval-q-label">F2 – Welche Schulnote würden Sie der Lehrveranstaltung insgesamt geben?</div>
+              <div class="eval-q-hint">1 = sehr gut, 5 = mangelhaft</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="radio" name="q02" value="1" data-q="q02"><span>1 – sehr gut</span></label>
+                <label class="eval-option"><input type="radio" name="q02" value="2" data-q="q02"><span>2 – gut</span></label>
+                <label class="eval-option"><input type="radio" name="q02" value="3" data-q="q02"><span>3 – befriedigend</span></label>
+                <label class="eval-option"><input type="radio" name="q02" value="4" data-q="q02"><span>4 – ausreichend</span></label>
+                <label class="eval-option"><input type="radio" name="q02" value="5" data-q="q02"><span>5 – mangelhaft</span></label>
+              </div>
+            </div>
+
+            <!-- Q03 -->
+            <div class="eval-q" id="q-q03">
+              <div class="eval-q-label">F3 – Wie viel haben Sie in dieser Lehrveranstaltung inhaltlich dazugelernt?</div>
+              <div class="eval-q-hint">Gemeint ist der tatsächliche Wissenszuwachs im Vergleich zu Ihrem Stand zu Beginn des Semesters.</div>
+              <div class="eval-options">
+                <label class="eval-option"><input type="radio" name="q03" value="sehr_viel" data-q="q03"><span>Sehr viel – ich habe umfassendes neues Wissen mitgenommen</span></label>
+                <label class="eval-option"><input type="radio" name="q03" value="viel" data-q="q03"><span>Viel – ich kenne jetzt viele Dinge, die ich vorher nicht wusste</span></label>
+                <label class="eval-option"><input type="radio" name="q03" value="etwas" data-q="q03"><span>Etwas – ich habe Grundlagen gelernt, aber nicht sehr tief</span></label>
+                <label class="eval-option"><input type="radio" name="q03" value="wenig" data-q="q03"><span>Wenig – der Inhalt war mir bereits weitgehend bekannt</span></label>
+                <label class="eval-option"><input type="radio" name="q03" value="nichts" data-q="q03"><span>Nichts Neues – ich kannte alle Inhalte bereits</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Abschnitt 2: Themeninteresse ───────────────── -->
+          <div class="eval-section">
+            <div class="eval-section-header">
+              <span class="eval-section-num">2</span>
+              <span class="eval-section-title">Themeninteresse und Inhaltsgestaltung</span>
+            </div>
+
+            <!-- Q04 -->
+            <div class="eval-q" id="q-q04">
+              <div class="eval-q-label">F4 – Wie interessant fanden Sie die einzelnen Themenblöcke?</div>
+              <div class="eval-q-hint">Bewerten Sie jedes Thema auf einer Skala von „Sehr interessant" bis „Nicht interessant".</div>
+              <div class="eval-table-wrap">
+                <table class="eval-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Sehr interessant</th>
+                      <th>Interessant</th>
+                      <th>Neutral</th>
+                      <th>Weniger interessant</th>
+                      <th>Nicht interessant</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>MPEG-TS (Transportstrom, PID, PAT/PMT)</td>
+                      <td><input type="radio" name="q04_mpegts" value="5" data-q="q04_mpegts"></td>
+                      <td><input type="radio" name="q04_mpegts" value="4" data-q="q04_mpegts"></td>
+                      <td><input type="radio" name="q04_mpegts" value="3" data-q="q04_mpegts"></td>
+                      <td><input type="radio" name="q04_mpegts" value="2" data-q="q04_mpegts"></td>
+                      <td><input type="radio" name="q04_mpegts" value="1" data-q="q04_mpegts"></td>
+                    </tr>
+                    <tr>
+                      <td>CDN (Content Delivery Networks, Anycast)</td>
+                      <td><input type="radio" name="q04_cdn" value="5" data-q="q04_cdn"></td>
+                      <td><input type="radio" name="q04_cdn" value="4" data-q="q04_cdn"></td>
+                      <td><input type="radio" name="q04_cdn" value="3" data-q="q04_cdn"></td>
+                      <td><input type="radio" name="q04_cdn" value="2" data-q="q04_cdn"></td>
+                      <td><input type="radio" name="q04_cdn" value="1" data-q="q04_cdn"></td>
+                    </tr>
+                    <tr>
+                      <td>HTTP Streaming (HLS, MPEG-DASH, Low-Latency)</td>
+                      <td><input type="radio" name="q04_http" value="5" data-q="q04_http"></td>
+                      <td><input type="radio" name="q04_http" value="4" data-q="q04_http"></td>
+                      <td><input type="radio" name="q04_http" value="3" data-q="q04_http"></td>
+                      <td><input type="radio" name="q04_http" value="2" data-q="q04_http"></td>
+                      <td><input type="radio" name="q04_http" value="1" data-q="q04_http"></td>
+                    </tr>
+                    <tr>
+                      <td>SRT (Secure Reliable Transport, Fehlerkorrektur)</td>
+                      <td><input type="radio" name="q04_srt" value="5" data-q="q04_srt"></td>
+                      <td><input type="radio" name="q04_srt" value="4" data-q="q04_srt"></td>
+                      <td><input type="radio" name="q04_srt" value="3" data-q="q04_srt"></td>
+                      <td><input type="radio" name="q04_srt" value="2" data-q="q04_srt"></td>
+                      <td><input type="radio" name="q04_srt" value="1" data-q="q04_srt"></td>
+                    </tr>
+                    <tr>
+                      <td>SMPTE ST 2110 (IP-Produktion, NMOS, PTP)</td>
+                      <td><input type="radio" name="q04_smpte" value="5" data-q="q04_smpte"></td>
+                      <td><input type="radio" name="q04_smpte" value="4" data-q="q04_smpte"></td>
+                      <td><input type="radio" name="q04_smpte" value="3" data-q="q04_smpte"></td>
+                      <td><input type="radio" name="q04_smpte" value="2" data-q="q04_smpte"></td>
+                      <td><input type="radio" name="q04_smpte" value="1" data-q="q04_smpte"></td>
+                    </tr>
+                    <tr>
+                      <td>SNG (Satellitentechnik, Ku-Band, Azimuth)</td>
+                      <td><input type="radio" name="q04_sng" value="5" data-q="q04_sng"></td>
+                      <td><input type="radio" name="q04_sng" value="4" data-q="q04_sng"></td>
+                      <td><input type="radio" name="q04_sng" value="3" data-q="q04_sng"></td>
+                      <td><input type="radio" name="q04_sng" value="2" data-q="q04_sng"></td>
+                      <td><input type="radio" name="q04_sng" value="1" data-q="q04_sng"></td>
+                    </tr>
+                    <tr>
+                      <td>Komprimierung (H.264/H.265, I/P/B-Frames, DCT)</td>
+                      <td><input type="radio" name="q04_komprimierung" value="5" data-q="q04_komprimierung"></td>
+                      <td><input type="radio" name="q04_komprimierung" value="4" data-q="q04_komprimierung"></td>
+                      <td><input type="radio" name="q04_komprimierung" value="3" data-q="q04_komprimierung"></td>
+                      <td><input type="radio" name="q04_komprimierung" value="2" data-q="q04_komprimierung"></td>
+                      <td><input type="radio" name="q04_komprimierung" value="1" data-q="q04_komprimierung"></td>
+                    </tr>
+                    <tr>
+                      <td>Glasfasertechnik (Singlemode/Multimode, SFP)</td>
+                      <td><input type="radio" name="q04_glasfaser" value="5" data-q="q04_glasfaser"></td>
+                      <td><input type="radio" name="q04_glasfaser" value="4" data-q="q04_glasfaser"></td>
+                      <td><input type="radio" name="q04_glasfaser" value="3" data-q="q04_glasfaser"></td>
+                      <td><input type="radio" name="q04_glasfaser" value="2" data-q="q04_glasfaser"></td>
+                      <td><input type="radio" name="q04_glasfaser" value="1" data-q="q04_glasfaser"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Q05 -->
+            <div class="eval-q" id="q-q05">
+              <div class="eval-q-label">F5 – Welches Thema hat Sie persönlich am meisten fasziniert?</div>
+              <div class="eval-q-hint">Wählen Sie das Thema, das Ihnen am nachhaltigsten in Erinnerung geblieben ist.</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="radio" name="q05" value="mpegts" data-q="q05"><span>MPEG-TS</span></label>
+                <label class="eval-option"><input type="radio" name="q05" value="cdn" data-q="q05"><span>CDN</span></label>
+                <label class="eval-option"><input type="radio" name="q05" value="http" data-q="q05"><span>HTTP Streaming</span></label>
+                <label class="eval-option"><input type="radio" name="q05" value="srt" data-q="q05"><span>SRT</span></label>
+                <label class="eval-option"><input type="radio" name="q05" value="smpte" data-q="q05"><span>SMPTE ST 2110</span></label>
+                <label class="eval-option"><input type="radio" name="q05" value="sng" data-q="q05"><span>SNG</span></label>
+                <label class="eval-option"><input type="radio" name="q05" value="komprimierung" data-q="q05"><span>Komprimierung</span></label>
+                <label class="eval-option"><input type="radio" name="q05" value="glasfaser" data-q="q05"><span>Glasfasertechnik</span></label>
+              </div>
+            </div>
+
+            <!-- Q06 -->
+            <div class="eval-q" id="q-q06">
+              <div class="eval-q-label">F6 – Zu welchen Themen würden Sie sich in zukünftigen Semestern mehr Tiefe wünschen?</div>
+              <div class="eval-q-hint">Mehrfachauswahl möglich.</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="checkbox" name="q06" value="mpegts" data-q="q06"><span>MPEG-TS</span></label>
+                <label class="eval-option"><input type="checkbox" name="q06" value="cdn" data-q="q06"><span>CDN</span></label>
+                <label class="eval-option"><input type="checkbox" name="q06" value="http" data-q="q06"><span>HTTP Streaming</span></label>
+                <label class="eval-option"><input type="checkbox" name="q06" value="srt" data-q="q06"><span>SRT</span></label>
+                <label class="eval-option"><input type="checkbox" name="q06" value="smpte" data-q="q06"><span>SMPTE ST 2110</span></label>
+                <label class="eval-option"><input type="checkbox" name="q06" value="sng" data-q="q06"><span>SNG</span></label>
+                <label class="eval-option"><input type="checkbox" name="q06" value="komprimierung" data-q="q06"><span>Komprimierung</span></label>
+                <label class="eval-option"><input type="checkbox" name="q06" value="glasfaser" data-q="q06"><span>Glasfasertechnik</span></label>
+              </div>
+            </div>
+
+            <!-- Q07 -->
+            <div class="eval-q" id="q-q07">
+              <div class="eval-q-label">F7 – Welche neuen Themen würden Sie sich für zukünftige Semester wünschen?</div>
+              <div class="eval-q-hint">Mehrfachauswahl möglich. Ihre Antworten helfen bei der Weiterentwicklung des Modulinhalts.</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="checkbox" name="q07" value="streaming_rtp" data-q="q07"><span>Streaming-Protokolle (RTP/RTSP)</span></label>
+                <label class="eval-option"><input type="checkbox" name="q07" value="5g_broadcast" data-q="q07"><span>5G Broadcast / 5G-basierte Übertragung</span></label>
+                <label class="eval-option"><input type="checkbox" name="q07" value="sdr" data-q="q07"><span>SDR / GNU Radio</span></label>
+                <label class="eval-option"><input type="checkbox" name="q07" value="dvbs2_starlink" data-q="q07"><span>DVB-S2 / Starlink / LEO-Satelliten</span></label>
+                <label class="eval-option"><input type="checkbox" name="q07" value="dwdm" data-q="q07"><span>Glasfaser DWDM / CWDM</span></label>
+                <label class="eval-option"><input type="checkbox" name="q07" value="iot" data-q="q07"><span>IoT-Protokolle (MQTT / LoRa)</span></label>
+                <label class="eval-option"><input type="checkbox" name="q07" value="cybersecurity" data-q="q07"><span>Cybersicherheit in Mediennetzwerken</span></label>
+                <label class="eval-option"><input type="checkbox" name="q07" value="netzwerk_bgp" data-q="q07"><span>Netzwerktechnik (IP-Routing, BGP)</span></label>
+              </div>
+            </div>
+
+            <!-- Q08 -->
+            <div class="eval-q" id="q-q08">
+              <div class="eval-q-label">F8 – Wie empfanden Sie das Verhältnis von Theorie und Praxis?</div>
+              <div class="eval-q-hint">Praxisbezug meint z. B. Live-Demos, Berechnungsaufgaben, Laborübungen und Praxisbeispiele aus der Branche.</div>
+              <div class="eval-options">
+                <label class="eval-option"><input type="radio" name="q08" value="viel_mehr_theorie" data-q="q08"><span>Viel zu viel Theorie – deutlich mehr Praxisanteile wären wichtig</span></label>
+                <label class="eval-option"><input type="radio" name="q08" value="mehr_theorie" data-q="q08"><span>Etwas zu viel Theorie – mehr Praxisbezug wäre gut</span></label>
+                <label class="eval-option"><input type="radio" name="q08" value="ausgewogen" data-q="q08"><span>Gut ausgewogen – Theorie und Praxis ergänzten sich sinnvoll</span></label>
+                <label class="eval-option"><input type="radio" name="q08" value="mehr_praxis" data-q="q08"><span>Etwas zu viel Praxis – mehr theoretische Grundlagen wären hilfreich</span></label>
+                <label class="eval-option"><input type="radio" name="q08" value="viel_mehr_praxis" data-q="q08"><span>Viel zu viel Praxis – mehr Theorie und Hintergründe wären wichtig</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Abschnitt 3: Lehrmethoden ──────────────────── -->
+          <div class="eval-section">
+            <div class="eval-section-header">
+              <span class="eval-section-num">3</span>
+              <span class="eval-section-title">Lehrmethoden und Lernmaterialien</span>
+            </div>
+
+            <!-- Q09 -->
+            <div class="eval-q" id="q-q09">
+              <div class="eval-q-label">F9 – Wie hilfreich waren die folgenden Lehrmethoden für Ihren Lernprozess?</div>
+              <div class="eval-q-hint">Bewerten Sie jede Methode auf einer Skala von „Sehr hilfreich" bis „Nicht hilfreich".</div>
+              <div class="eval-table-wrap">
+                <table class="eval-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Sehr hilfreich</th>
+                      <th>Hilfreich</th>
+                      <th>Neutral</th>
+                      <th>Wenig hilfreich</th>
+                      <th>Nicht hilfreich</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Folien und Präsentationen</td>
+                      <td><input type="radio" name="q09_folien" value="5" data-q="q09_folien"></td>
+                      <td><input type="radio" name="q09_folien" value="4" data-q="q09_folien"></td>
+                      <td><input type="radio" name="q09_folien" value="3" data-q="q09_folien"></td>
+                      <td><input type="radio" name="q09_folien" value="2" data-q="q09_folien"></td>
+                      <td><input type="radio" name="q09_folien" value="1" data-q="q09_folien"></td>
+                    </tr>
+                    <tr>
+                      <td>Live-Demos und Wireshark-Analysen</td>
+                      <td><input type="radio" name="q09_demos" value="5" data-q="q09_demos"></td>
+                      <td><input type="radio" name="q09_demos" value="4" data-q="q09_demos"></td>
+                      <td><input type="radio" name="q09_demos" value="3" data-q="q09_demos"></td>
+                      <td><input type="radio" name="q09_demos" value="2" data-q="q09_demos"></td>
+                      <td><input type="radio" name="q09_demos" value="1" data-q="q09_demos"></td>
+                    </tr>
+                    <tr>
+                      <td>Gruppenarbeiten und Diskussionen</td>
+                      <td><input type="radio" name="q09_gruppenarbeit" value="5" data-q="q09_gruppenarbeit"></td>
+                      <td><input type="radio" name="q09_gruppenarbeit" value="4" data-q="q09_gruppenarbeit"></td>
+                      <td><input type="radio" name="q09_gruppenarbeit" value="3" data-q="q09_gruppenarbeit"></td>
+                      <td><input type="radio" name="q09_gruppenarbeit" value="2" data-q="q09_gruppenarbeit"></td>
+                      <td><input type="radio" name="q09_gruppenarbeit" value="1" data-q="q09_gruppenarbeit"></td>
+                    </tr>
+                    <tr>
+                      <td>Praxisbeispiele und Gastvorträge</td>
+                      <td><input type="radio" name="q09_praxisbsp" value="5" data-q="q09_praxisbsp"></td>
+                      <td><input type="radio" name="q09_praxisbsp" value="4" data-q="q09_praxisbsp"></td>
+                      <td><input type="radio" name="q09_praxisbsp" value="3" data-q="q09_praxisbsp"></td>
+                      <td><input type="radio" name="q09_praxisbsp" value="2" data-q="q09_praxisbsp"></td>
+                      <td><input type="radio" name="q09_praxisbsp" value="1" data-q="q09_praxisbsp"></td>
+                    </tr>
+                    <tr>
+                      <td>Klausurübungen und Beispielaufgaben</td>
+                      <td><input type="radio" name="q09_klausur" value="5" data-q="q09_klausur"></td>
+                      <td><input type="radio" name="q09_klausur" value="4" data-q="q09_klausur"></td>
+                      <td><input type="radio" name="q09_klausur" value="3" data-q="q09_klausur"></td>
+                      <td><input type="radio" name="q09_klausur" value="2" data-q="q09_klausur"></td>
+                      <td><input type="radio" name="q09_klausur" value="1" data-q="q09_klausur"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="eval-q" id="q-q10">
+              <div class="eval-q-label">F10 – Wie bewerten Sie den Einsatz von YouTube-Videos in der Lehrveranstaltung?</div>
+              <div class="eval-q-hint">Videos wurden genutzt, um technische Konzepte visuell und praxisnah zu erklären.</div>
+              <div class="eval-options">
+                <label class="eval-option"><input type="radio" name="q10" value="sehr_hilfreich" data-q="q10"><span>Sehr hilfreich – die Videos haben die Inhalte deutlich verständlicher gemacht</span></label>
+                <label class="eval-option"><input type="radio" name="q10" value="hilfreich" data-q="q10"><span>Hilfreich – die Videos waren eine gute Ergänzung zur Theorie</span></label>
+                <label class="eval-option"><input type="radio" name="q10" value="neutral" data-q="q10"><span>Neutral – die Videos haben weder geholfen noch gestört</span></label>
+                <label class="eval-option"><input type="radio" name="q10" value="weniger_hilfreich" data-q="q10"><span>Weniger hilfreich – ich hätte lieber andere Erklärungsmethoden bevorzugt</span></label>
+                <label class="eval-option"><input type="radio" name="q10" value="kaum_genutzt" data-q="q10"><span>Ich habe die Videos kaum genutzt oder angeschaut</span></label>
+              </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="eval-q" id="q-q11">
+              <div class="eval-q-label">F11 – Welche Lernmaterialien haben Sie für die Klausurvorbereitung hauptsächlich genutzt?</div>
+              <div class="eval-q-hint">Mehrfachauswahl möglich.</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="checkbox" name="q11" value="folien" data-q="q11"><span>Folien / Skripte</span></label>
+                <label class="eval-option"><input type="checkbox" name="q11" value="youtube" data-q="q11"><span>YouTube-Videos</span></label>
+                <label class="eval-option"><input type="checkbox" name="q11" value="lernportal" data-q="q11"><span>Lernportal H.74639</span></label>
+                <label class="eval-option"><input type="checkbox" name="q11" value="uebungsklausuren" data-q="q11"><span>Übungsklausuren</span></label>
+                <label class="eval-option"><input type="checkbox" name="q11" value="mitschriften" data-q="q11"><span>Eigene Mitschriften</span></label>
+                <label class="eval-option"><input type="checkbox" name="q11" value="literatur" data-q="q11"><span>Lehrbücher / Fachliteratur</span></label>
+                <label class="eval-option"><input type="checkbox" name="q11" value="kommilitonen" data-q="q11"><span>Lerngruppen / Kommilitonen</span></label>
+              </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="eval-q" id="q-q12">
+              <div class="eval-q-label">F12 – Wie häufig haben Sie das Lernportal (lernportal.marcusmathy.de) genutzt?</div>
+              <div class="eval-q-hint">Das Lernportal enthält Kapitelerklärungen, Übungsklausuren und Lernmaterialien.</div>
+              <div class="eval-options">
+                <label class="eval-option"><input type="radio" name="q12" value="taeglich" data-q="q12"><span>Täglich – es war meine Hauptquelle zur Klausurvorbereitung</span></label>
+                <label class="eval-option"><input type="radio" name="q12" value="mehrmals_woche" data-q="q12"><span>Mehrmals pro Woche</span></label>
+                <label class="eval-option"><input type="radio" name="q12" value="einmal_woche" data-q="q12"><span>Etwa einmal pro Woche</span></label>
+                <label class="eval-option"><input type="radio" name="q12" value="selten" data-q="q12"><span>Selten – nur kurz reingeschaut</span></label>
+                <label class="eval-option"><input type="radio" name="q12" value="nie" data-q="q12"><span>Nie – ich wusste nicht davon oder hatte keinen Bedarf</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Abschnitt 4: Dozent ─────────────────────────── -->
+          <div class="eval-section">
+            <div class="eval-section-header">
+              <span class="eval-section-num">4</span>
+              <span class="eval-section-title">Dozent und Betreuung</span>
+            </div>
+
+            <!-- Q13 -->
+            <div class="eval-q" id="q-q13">
+              <div class="eval-q-label">F13 – Wie bewerten Sie folgende Aspekte des Dozenten?</div>
+              <div class="eval-q-hint">Bewerten Sie auf einer Skala von „Stimme voll zu" bis „Stimme gar nicht zu".</div>
+              <div class="eval-table-wrap">
+                <table class="eval-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Stimme voll zu</th>
+                      <th>Stimme zu</th>
+                      <th>Neutral</th>
+                      <th>Stimme nicht zu</th>
+                      <th>Gar nicht</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Erklärungen waren verständlich und klar</td>
+                      <td><input type="radio" name="q13_verstaendlichkeit" value="5" data-q="q13_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q13_verstaendlichkeit" value="4" data-q="q13_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q13_verstaendlichkeit" value="3" data-q="q13_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q13_verstaendlichkeit" value="2" data-q="q13_verstaendlichkeit"></td>
+                      <td><input type="radio" name="q13_verstaendlichkeit" value="1" data-q="q13_verstaendlichkeit"></td>
+                    </tr>
+                    <tr>
+                      <td>Fragen wurden geduldig und hilfreich beantwortet</td>
+                      <td><input type="radio" name="q13_fragen" value="5" data-q="q13_fragen"></td>
+                      <td><input type="radio" name="q13_fragen" value="4" data-q="q13_fragen"></td>
+                      <td><input type="radio" name="q13_fragen" value="3" data-q="q13_fragen"></td>
+                      <td><input type="radio" name="q13_fragen" value="2" data-q="q13_fragen"></td>
+                      <td><input type="radio" name="q13_fragen" value="1" data-q="q13_fragen"></td>
+                    </tr>
+                    <tr>
+                      <td>Der Dozent war engagiert und überzeugend</td>
+                      <td><input type="radio" name="q13_engagement" value="5" data-q="q13_engagement"></td>
+                      <td><input type="radio" name="q13_engagement" value="4" data-q="q13_engagement"></td>
+                      <td><input type="radio" name="q13_engagement" value="3" data-q="q13_engagement"></td>
+                      <td><input type="radio" name="q13_engagement" value="2" data-q="q13_engagement"></td>
+                      <td><input type="radio" name="q13_engagement" value="1" data-q="q13_engagement"></td>
+                    </tr>
+                    <tr>
+                      <td>Die Lehrveranstaltung war gut vorbereitet</td>
+                      <td><input type="radio" name="q13_vorbereitung" value="5" data-q="q13_vorbereitung"></td>
+                      <td><input type="radio" name="q13_vorbereitung" value="4" data-q="q13_vorbereitung"></td>
+                      <td><input type="radio" name="q13_vorbereitung" value="3" data-q="q13_vorbereitung"></td>
+                      <td><input type="radio" name="q13_vorbereitung" value="2" data-q="q13_vorbereitung"></td>
+                      <td><input type="radio" name="q13_vorbereitung" value="1" data-q="q13_vorbereitung"></td>
+                    </tr>
+                    <tr>
+                      <td>Die Lernatmosphäre war angenehm und offen</td>
+                      <td><input type="radio" name="q13_atmosphaere" value="5" data-q="q13_atmosphaere"></td>
+                      <td><input type="radio" name="q13_atmosphaere" value="4" data-q="q13_atmosphaere"></td>
+                      <td><input type="radio" name="q13_atmosphaere" value="3" data-q="q13_atmosphaere"></td>
+                      <td><input type="radio" name="q13_atmosphaere" value="2" data-q="q13_atmosphaere"></td>
+                      <td><input type="radio" name="q13_atmosphaere" value="1" data-q="q13_atmosphaere"></td>
+                    </tr>
+                    <tr>
+                      <td>Der Dozent hat sich an das Lerntempo der Gruppe angepasst</td>
+                      <td><input type="radio" name="q13_anpassung" value="5" data-q="q13_anpassung"></td>
+                      <td><input type="radio" name="q13_anpassung" value="4" data-q="q13_anpassung"></td>
+                      <td><input type="radio" name="q13_anpassung" value="3" data-q="q13_anpassung"></td>
+                      <td><input type="radio" name="q13_anpassung" value="2" data-q="q13_anpassung"></td>
+                      <td><input type="radio" name="q13_anpassung" value="1" data-q="q13_anpassung"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="eval-q" id="q-q14">
+              <div class="eval-q-label">F14 – Würden Sie diese Lehrveranstaltung Kommilitoninnen und Kommilitonen weiterempfehlen?</div>
+              <div class="eval-q-hint">Unabhängig davon, ob das Modul Pflicht ist.</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="radio" name="q14" value="ja" data-q="q14"><span>Ja, auf jeden Fall</span></label>
+                <label class="eval-option"><input type="radio" name="q14" value="eher_ja" data-q="q14"><span>Eher ja</span></label>
+                <label class="eval-option"><input type="radio" name="q14" value="neutral" data-q="q14"><span>Neutral</span></label>
+                <label class="eval-option"><input type="radio" name="q14" value="eher_nein" data-q="q14"><span>Eher nein</span></label>
+                <label class="eval-option"><input type="radio" name="q14" value="nein" data-q="q14"><span>Nein</span></label>
+              </div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="eval-q" id="q-q15">
+              <div class="eval-q-label">F15 – Im Vergleich zu anderen Lehrveranstaltungen an der Hochschule – wie würden Sie diese einordnen?</div>
+              <div class="eval-q-hint">Gemeint ist die Gesamtqualität (Inhalt, Vermittlung, Organisation).</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="radio" name="q15" value="deutlich_besser" data-q="q15"><span>Deutlich besser</span></label>
+                <label class="eval-option"><input type="radio" name="q15" value="besser" data-q="q15"><span>Besser</span></label>
+                <label class="eval-option"><input type="radio" name="q15" value="durchschnitt" data-q="q15"><span>Durchschnitt</span></label>
+                <label class="eval-option"><input type="radio" name="q15" value="schlechter" data-q="q15"><span>Schlechter</span></label>
+                <label class="eval-option"><input type="radio" name="q15" value="deutlich_schlechter" data-q="q15"><span>Deutlich schlechter</span></label>
+              </div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="eval-q" id="q-q16">
+              <div class="eval-q-label">F16 – Wie zufrieden waren Sie mit der Erreichbarkeit und Betreuung außerhalb der Vorlesungszeit?</div>
+              <div class="eval-q-hint">Beinhaltet E-Mail-Kommunikation, Sprechstunden und Reaktionszeiten.</div>
+              <div class="eval-options inline">
+                <label class="eval-option"><input type="radio" name="q16" value="sehr_zufrieden" data-q="q16"><span>Sehr zufrieden</span></label>
+                <label class="eval-option"><input type="radio" name="q16" value="zufrieden" data-q="q16"><span>Zufrieden</span></label>
+                <label class="eval-option"><input type="radio" name="q16" value="neutral" data-q="q16"><span>Neutral</span></label>
+                <label class="eval-option"><input type="radio" name="q16" value="weniger_zufrieden" data-q="q16"><span>Weniger zufrieden</span></label>
+                <label class="eval-option"><input type="radio" name="q16" value="unzufrieden" data-q="q16"><span>Unzufrieden</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Abschnitt 5: Freitext ──────────────────────── -->
+          <div class="eval-section">
+            <div class="eval-section-header">
+              <span class="eval-section-num">5</span>
+              <span class="eval-section-title">Offene Rückmeldung</span>
+            </div>
+
+            <!-- Q17 -->
+            <div class="eval-q" id="q-q17">
+              <div class="eval-q-label">F17 – Was hat Ihnen in dieser Lehrveranstaltung besonders gut gefallen?</div>
+              <div class="eval-q-hint">Bitte nennen Sie konkrete Beispiele (z. B. ein Thema, eine Methode, eine Situation).</div>
+              <textarea class="eval-textarea" name="q17" data-q="q17" placeholder="z. B. „Die Live-Demo mit Wireshark zu MPEG-TS war sehr einprägsam.""></textarea>
+            </div>
+
+            <!-- Q18 -->
+            <div class="eval-q" id="q-q18">
+              <div class="eval-q-label">F18 – Was würden Sie konkret verbessern oder ändern?</div>
+              <div class="eval-q-hint">Konstruktive Kritik hilft am meisten. Gerne auch spezifische Vorschläge.</div>
+              <textarea class="eval-textarea" name="q18" data-q="q18" placeholder="z. B. „Beim Thema SNG hätte ich mir mehr Zeit für die Berechnungsbeispiele gewünscht.""></textarea>
+            </div>
+
+            <!-- Q19 -->
+            <div class="eval-q" id="q-q19">
+              <div class="eval-q-label">F19 – Welche Themen oder Aspekte hätten Sie sich tiefer oder breiter behandelt gewünscht?</div>
+              <div class="eval-q-hint">Falls Sie bestimmte Bereiche als zu oberflächlich empfunden haben.</div>
+              <textarea class="eval-textarea" name="q19" data-q="q19" placeholder="z. B. „NMOS IS-04/IS-05 war sehr kompakt – mehr Tiefe wäre hilfreich gewesen.""></textarea>
+            </div>
+
+            <!-- Q20 -->
+            <div class="eval-q" id="q-q20">
+              <div class="eval-q-label">F20 – Haben Sie weitere Anmerkungen, Lob oder Kritik?</div>
+              <div class="eval-q-hint">Alles, was Sie noch mitteilen möchten – kein Thema ist zu klein oder zu groß.</div>
+              <textarea class="eval-textarea" name="q20" data-q="q20" placeholder="Hier ist Platz für alles Weitere…"></textarea>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="eval-submit-row">
+            <div class="eval-anon-note">🔒 Ihre Angaben sind vollständig anonym und freiwillig</div>
+            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">Evaluation absenden</button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/nav.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const TOKEN_KEY = 'eval_token_put_h74639';
+  const TRACKED_FIELDS = new Set();
+  let answeredCount = 0;
+
+  // Q-groups for progress tracking (20 question groups)
+  const QUESTION_GROUPS = [
+    'q01_struktur', 'q02', 'q03',
+    'q04_mpegts', 'q05', 'q06', 'q07', 'q08',
+    'q09_folien', 'q10', 'q11', 'q12',
+    'q13_verstaendlichkeit', 'q14', 'q15', 'q16',
+    'q17', 'q18', 'q19', 'q20'
+  ];
+
+  function getOrCreateToken() {
+    let token = localStorage.getItem(TOKEN_KEY);
+    if (!token) {
+      token = crypto.randomUUID();
+      localStorage.setItem(TOKEN_KEY, token);
+    }
+    return token;
+  }
+
+  // Browser-Fingerprint: kombiniert Hardware, Canvas und Spracheinstellungen.
+  // Funktioniert auch in privatem Modus und anderen Browsern auf demselben Gerät.
+  function getFingerprint() {
+    const parts = [
+      navigator.userAgent,
+      navigator.language,
+      screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+      new Date().getTimezoneOffset(),
+      String(navigator.hardwareConcurrency || ''),
+      String(navigator.deviceMemory || ''),
+      navigator.platform || '',
+    ];
+    // Canvas-Fingerprint (unterscheidet Browser auf gleichem Gerät zuverlässig)
+    try {
+      const c = document.createElement('canvas');
+      const ctx = c.getContext('2d');
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = '13px sans-serif';
+      ctx.fillStyle = '#2A6BB7';
+      ctx.fillRect(0, 0, 80, 20);
+      ctx.fillStyle = '#fff';
+      ctx.fillText('PUT H74639', 2, 15);
+      parts.push(c.toDataURL().slice(-40));
+    } catch (_) {}
+    // Einfacher Hash (djb2-Variante)
+    const str = parts.join('|');
+    let h = 5381;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h << 5) + h) ^ str.charCodeAt(i);
+      h = h >>> 0;
+    }
+    return h.toString(36);
+  }
+
+  function showState(id) {
+    ['state-loading', 'state-done', 'state-success', 'state-error', 'state-form'].forEach(s => {
+      const el = document.getElementById(s);
+      if (el) {
+        if (s === 'state-form') {
+          el.style.display = s === id ? 'block' : 'none';
+        } else {
+          el.classList.toggle('active', s === id);
+        }
+      }
+    });
+  }
+
+  function showForm() {
+    showState('state-form');
+  }
+  window.showForm = showForm;
+
+  function updateProgress() {
+    const answered = new Set();
+    // track answered question groups
+    QUESTION_GROUPS.forEach(name => {
+      const inputs = document.querySelectorAll(`[name="${name}"]`);
+      if (inputs.length === 0) return;
+      const el = inputs[0];
+      if (el.type === 'radio') {
+        if (document.querySelector(`[name="${name}"]:checked`)) answered.add(name);
+      } else if (el.type === 'checkbox') {
+        if (document.querySelector(`[name="${name}"]:checked`)) answered.add(name);
+      } else if (el.tagName === 'TEXTAREA') {
+        if (el.value.trim().length > 0) answered.add(name);
+      }
+    });
+    const count = answered.size;
+    const total = QUESTION_GROUPS.length;
+    const pct = Math.round((count / total) * 100);
+    const fill = document.getElementById('progress-fill');
+    const text = document.getElementById('progress-text');
+    if (fill) fill.style.width = pct + '%';
+    if (text) text.textContent = `${count} / ${total} Fragen beantwortet`;
+  }
+
+  function collectAnswers() {
+    const answers = {};
+    const form = document.getElementById('eval-form');
+
+    // Radio buttons
+    form.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+      answers[el.name] = el.value;
+    });
+
+    // Checkboxes (collect as arrays)
+    const checkboxNames = new Set();
+    form.querySelectorAll('input[type="checkbox"]').forEach(el => checkboxNames.add(el.name));
+    checkboxNames.forEach(name => {
+      const checked = Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(e => e.value);
+      if (checked.length > 0) answers[name] = checked;
+    });
+
+    // Textareas
+    form.querySelectorAll('textarea').forEach(el => {
+      const val = el.value.trim();
+      if (val) answers[el.name] = val;
+    });
+
+    return answers;
+  }
+
+  async function init() {
+    const token = getOrCreateToken();
+    const fp = getFingerprint();
+    try {
+      const res = await fetch('/api/evaluation/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, fp })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.submitted) {
+          showState('state-done');
+          return;
+        }
+      }
+    } catch (_) {
+      // backend offline — show form anyway, submission will show error
+    }
+    showForm();
+
+    // Attach progress tracking
+    document.getElementById('eval-form').addEventListener('change', updateProgress);
+    document.querySelectorAll('textarea').forEach(el => {
+      el.addEventListener('input', updateProgress);
+    });
+  }
+
+  document.getElementById('eval-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet…';
+
+    const token = getOrCreateToken();
+    const fp = getFingerprint();
+    const answers = collectAnswers();
+
+    try {
+      const res = await fetch('/api/evaluation/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, fp, answers })
+      });
+
+      if (res.status === 409) {
+        showState('state-done');
+        return;
+      }
+
+      if (res.ok) {
+        showState('state-success');
+        return;
+      }
+
+      throw new Error('HTTP ' + res.status);
+    } catch (err) {
+      document.getElementById('error-msg').textContent =
+        'Die Evaluation konnte nicht gespeichert werden (' + err.message + '). Bitte versuchen Sie es später erneut.';
+      showState('state-error');
+      btn.disabled = false;
+      btn.textContent = 'Evaluation absenden';
+    }
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>

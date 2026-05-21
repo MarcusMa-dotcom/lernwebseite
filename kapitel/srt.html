@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<meta name="chapter-id" content="srt">
+<title>SRT – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <nav class="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="../index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="../quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="../evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="../downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="../forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="../impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="srt.html" class="nav-link active"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Startseite</a> / <span>SRT</span></div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Kapitel 4 · Streaming-Protokolle</div>
+        <h1 class="chapter-hero-title">🔒 Secure Reliable Transport (SRT)</h1>
+        <p class="chapter-hero-desc">Open-Source-Protokoll für zuverlässige, sichere und latenzarme Videoübertragung über öffentliche Netzwerke.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:#fff7ed;">🎯</div><div class="card-title">Lernziele</div></div>
+        <ul class="lernziele">
+          <li>SRT definieren und von RTMP abgrenzen</li>
+          <li>Die drei Verbindungsmodi (Caller, Listener, Rendezvous) erklären</li>
+          <li>ARQ und FEC als Fehlerkorrektionsmechanismen erläutern</li>
+          <li>SRT Latenz-Einstellung und deren Bedeutung erklären</li>
+          <li>Einsatzszenarien für SRT beschreiben</li>
+        </ul>
+      </div>
+
+      <h2>Was ist SRT?</h2>
+      <p><strong>SRT (Secure Reliable Transport)</strong> ist ein <strong>Open-Source-Protokoll</strong>, das 2017 von Haivision veröffentlicht und heute von der SRT Alliance weiterentwickelt wird. Es wurde entwickelt, um Video-Contribution-Links über das öffentliche Internet zu ermöglichen – mit niedriger Latenz und hoher Zuverlässigkeit.</p>
+
+      <div class="two-col">
+        <div class="card" style="margin:0;">
+          <div class="card-header"><div class="card-icon" style="background:#fff7ed;">✅</div><div class="card-title">SRT Eigenschaften</div></div>
+          <ul>
+            <li>Basiert auf <strong>UDP</strong> (nicht TCP)</li>
+            <li>Fehlerkorrektur via <strong>ARQ + FEC</strong></li>
+            <li>Verschlüsselung: <strong>AES-128/256-bit</strong></li>
+            <li>Einstellbare Latenz (120 ms – mehrere Sekunden)</li>
+            <li>NAT Traversal möglich</li>
+            <li>Open Source (GitHub)</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-header"><div class="card-icon" style="background:#fdf4ff;">⚖️</div><div class="card-title">SRT vs. RTMP</div></div>
+          <table class="data-table" style="margin:0;">
+            <thead><tr><th></th><th>SRT</th><th>RTMP</th></tr></thead>
+            <tbody>
+              <tr><td>Protokoll</td><td>UDP</td><td>TCP</td></tr>
+              <tr><td>Latenz</td><td>~100 ms</td><td>~500 ms</td></tr>
+              <tr><td>Verluste</td><td>ARQ/FEC</td><td>TCP-Retry</td></tr>
+              <tr><td>Verschlüssl.</td><td>AES-256</td><td>Nein</td></tr>
+              <tr><td>Lizenz</td><td>Open Source</td><td>Proprietär</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>Die drei Verbindungsmodi</h2>
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2023</div>
+          <p>„Was macht der Caller-Modus bei SRT?" und „Was macht der Listener-Modus bei SRT?" – jeweils 1 Punkt.</p>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="card" style="margin:0;border-top:3px solid #3b82f6;">
+          <h4 style="color:#1d4ed8;">📞 Caller</h4>
+          <p style="font-size:0.9rem;">Initiiert aktiv eine Verbindung zu einem Listener. Kennt IP und Port des Ziels. Entspricht einem Client in Client-Server-Architektur.</p>
+          <p style="font-size:0.8rem;color:#64748b;"><strong>Einsatz:</strong> Encoder/Kamera sendet aktiv zu einem Streaming-Server</p>
+        </div>
+        <div class="card" style="margin:0;border-top:3px solid #16a34a;">
+          <h4 style="color:#15803d;">👂 Listener</h4>
+          <p style="font-size:0.9rem;">Wartet passiv auf eingehende Verbindungen auf einem definierten Port. Entspricht einem Server. Braucht keine feste IP des Callers.</p>
+          <p style="font-size:0.8rem;color:#64748b;"><strong>Einsatz:</strong> Streaming-Server empfängt von verschiedenen Quellen</p>
+        </div>
+        <div class="card" style="margin:0;border-top:3px solid #d97706;">
+          <h4 style="color:#b45309;">🤝 Rendezvous</h4>
+          <p style="font-size:0.9rem;">Beide Seiten versuchen gleichzeitig eine Verbindung herzustellen. Nützlich bei beidseitigem NAT. Beide müssen IP + Port des anderen kennen.</p>
+          <p style="font-size:0.8rem;color:#64748b;"><strong>Einsatz:</strong> Peer-to-Peer durch Firewalls</p>
+        </div>
+      </div>
+
+      <h2>Fehlerkorrektionsmechanismen</h2>
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2023 & 2025</div>
+          <p>„Welche Fehlermechanismen gibt es bei SRT? Wie funktionieren diese? Erläutern Sie kurz." – 2 Punkte</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card" style="margin:0;">
+          <h4>🔄 ARQ – Automatic Repeat reQuest</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Empfänger erkennt fehlende Pakete (via Sequenznummern)</li>
+            <li>Sendet NACK (Negative Acknowledgement) an Sender</li>
+            <li>Sender überträgt verlorene Pakete erneut</li>
+            <li>Funktioniert nur innerhalb des eingestellten Latenz-Fensters</li>
+            <li><strong>Pro:</strong> Kein Overhead bei gutem Netz</li>
+            <li><strong>Con:</strong> Erhöht Latenz bei vielen Verlusten</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0;">
+          <h4>🛡️ FEC – Forward Error Correction</h4>
+          <ul style="font-size:0.9rem;">
+            <li>Sender schickt redundante Pakete mit</li>
+            <li>Empfänger kann verlorene Pakete rekonstruieren</li>
+            <li>Keine Rückanforderung nötig → niedrigere Latenz</li>
+            <li>Overhead: ca. 10–25% mehr Bandbreite</li>
+            <li><strong>Pro:</strong> Keine Latenz-Erhöhung durch Retransmit</li>
+            <li><strong>Con:</strong> Immer Bandbreiten-Overhead</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Latenz-Einstellung</h2>
+      <p>Die SRT-Latenz (auch <em>receiver latency</em>) ist der Puffer auf der Empfängerseite. Sie muss mindestens so groß sein wie die Round-Trip-Time (RTT) des Netzwerks:</p>
+      <div class="key-concept">
+        <div class="key-concept-title">Faustregel Latenz</div>
+        <p style="text-align:center;font-size:1.1rem;font-weight:700;">SRT Latenz ≥ 2,5 × RTT</p>
+        <p style="text-align:center;color:#475569;">Beispiel: RTT = 80 ms → SRT Latenz = min. 200 ms</p>
+      </div>
+
+      <h2>Einsatzszenario: Übertragung innerhalb der Hochschule</h2>
+      <div class="info-box exam">
+        <div class="info-box-icon">📋</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurfrage 2023 & 2025</div>
+          <p>„Sie wollen eine Übertragung innerhalb der Hochschule machen. Was würden Sie für ein Protokoll benutzen? Erläutern Sie bitte." – 3 Punkte</p>
+          <p><strong>Antwort:</strong> Im LAN der Hochschule wäre SRT oder auch NDI sinnvoll. Bei sehr kurzen Strecken im gleichen Gebäude mit stabilem Netzwerk wäre auch RTP/UDP direkt möglich. SRT bietet gegenüber RTMP niedrigere Latenz und bessere Fehlerkorrektur. Im gesicherten LAN ist die Verschlüsselung optional.</p>
+        </div>
+      </div>
+
+      <h2>Selbsttest</h2>
+      <div id="mini-quiz-srt"></div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <a href="http-streaming.html" class="btn btn-secondary">← HTTP Streaming</a>
+        <a href="smpte-2110.html" class="btn btn-primary">SMPTE ST 2110 →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/questions.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script>
+const container = document.getElementById('mini-quiz-srt');
+const qs = shuffleArray(QUESTIONS.filter(q => q.category === 'SRT')).slice(0, 3);
+let current = 0;
+function renderQ() {
+  const q = qs[current];
+  container.innerHTML = `<div class="quiz-question-card">
+    <div class="quiz-question-meta"><span class="quiz-question-number">Frage ${current+1} / ${qs.length}</span><span class="quiz-question-category">SRT</span></div>
+    <div class="quiz-question-text">${q.question}</div>
+    <div class="quiz-options">${q.options.map((opt,i) => `<button class="quiz-option" onclick="answer(${i})"><span class="quiz-option-letter">${'ABCD'[i]}</span><span class="quiz-option-text">${opt}</span></button>`).join('')}</div>
+    <div class="quiz-explanation" id="exp"></div>
+    <div class="quiz-controls" id="ctrl" style="display:none;">${current < qs.length-1 ? `<button class="btn btn-primary" onclick="next()">Weiter →</button>` : `<a href="../quiz.html" class="btn btn-primary">Zur Übungsklausur 🎯</a>`}</div>
+  </div>`;
+}
+function answer(idx) {
+  const q = qs[current];
+  document.querySelectorAll('.quiz-option').forEach(o => o.disabled=true);
+  const exp = document.getElementById('exp');
+  if(idx===q.correct){document.querySelectorAll('.quiz-option')[idx].classList.add('correct');exp.innerHTML=`<strong>✓ Richtig!</strong> ${q.explanation}`;}
+  else{document.querySelectorAll('.quiz-option')[idx].classList.add('wrong');document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');exp.innerHTML=`<strong>✗ Falsch.</strong> ${q.explanation}`;}
+  exp.classList.add('visible');document.getElementById('ctrl').style.display='flex';
+}
+function next(){current++;renderQ();}
+renderQ();
+</script>
+</body>
+</html>

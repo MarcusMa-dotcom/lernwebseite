@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<title>Übungsklausur – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="quiz.html" class="nav-link active"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="kapitel/mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="kapitel/cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="kapitel/http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="kapitel/srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="kapitel/smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="kapitel/sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="kapitel/komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="kapitel/glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="index.html">Startseite</a> / <span>Übungsklausur</span></div>
+      <div class="topbar-right">
+        <div class="quiz-timer" id="timer" style="display:none;">⏱ <span id="timer-display">00:00</span></div>
+        <span class="progress-pill">0/8 Kapitel</span>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Setup Screen -->
+      <div id="setup-screen">
+        <div class="chapter-hero" style="padding:2rem 0 1.5rem;">
+          <div class="chapter-hero-label">Interaktive Prüfungsvorbereitung</div>
+          <h1 class="chapter-hero-title">🎯 Übungsklausur</h1>
+          <p class="chapter-hero-desc">Echte Prüfungsfragen aus den Klausuren 2023, 2024 und 2025 – als Multiple-Choice aufbereitet.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#fdf4ff;font-size:1.1rem;">⚙️</div>
+            <div class="card-title">Klausur konfigurieren</div>
+          </div>
+
+          <div style="margin-bottom:1.5rem;">
+            <h4 style="margin-bottom:0.5rem;">Themenbereich</h4>
+            <div class="filter-bar" id="category-filter">
+              <button class="filter-btn active" data-cat="all" onclick="selectCat(this)">Alle Themen</button>
+              <button class="filter-btn" data-cat="MPEG-TS" onclick="selectCat(this)">MPEG-TS</button>
+              <button class="filter-btn" data-cat="CDN" onclick="selectCat(this)">CDN</button>
+              <button class="filter-btn" data-cat="HTTP Streaming" onclick="selectCat(this)">HTTP Streaming</button>
+              <button class="filter-btn" data-cat="SRT" onclick="selectCat(this)">SRT</button>
+              <button class="filter-btn" data-cat="SMPTE ST 2110" onclick="selectCat(this)">SMPTE ST 2110</button>
+              <button class="filter-btn" data-cat="SNG" onclick="selectCat(this)">SNG</button>
+              <button class="filter-btn" data-cat="Komprimierung" onclick="selectCat(this)">Komprimierung</button>
+              <button class="filter-btn" data-cat="Glasfasertechnik" onclick="selectCat(this)">Glasfasertechnik</button>
+              <button class="filter-btn" data-cat="Netzwerk" onclick="selectCat(this)">Netzwerk</button>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-bottom:1.5rem;">
+            <div>
+              <h4 style="margin-bottom:0.5rem;">Anzahl Fragen</h4>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button class="filter-btn active" id="count-btn-10" onclick="selectCount(10, this)">10 Fragen</button>
+                <button class="filter-btn" id="count-btn-20" onclick="selectCount(20, this)">20 Fragen</button>
+                <button class="filter-btn" id="count-btn-all" onclick="selectCount(999, this)">Alle</button>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin-bottom:0.5rem;">Timer</h4>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button class="filter-btn active" id="timer-off" onclick="selectTimer(0, this)">Ohne Timer</button>
+                <button class="filter-btn" id="timer-20" onclick="selectTimer(20, this)">20 Minuten</button>
+                <button class="filter-btn" id="timer-45" onclick="selectTimer(45, this)">45 Minuten</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="question-preview" style="margin-bottom:1.5rem;padding:0.75rem 1rem;background:#f8fafc;border-radius:8px;font-size:0.875rem;color:#64748b;"></div>
+
+          <button class="btn btn-primary btn-lg" onclick="startQuiz()" id="start-btn">
+            🚀 Übungsklausur starten
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div id="stats-card" style="display:none;" class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#fef9c3;font-size:1rem;">📊</div>
+            <div class="card-title">Dein Fortschritt</div>
+          </div>
+          <div id="stats-content"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Screen -->
+      <div id="quiz-screen" style="display:none;" class="quiz-container">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="progress-fill"></div>
+        </div>
+        <div id="question-area"></div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="result-screen" style="display:none;">
+        <div class="quiz-result">
+          <div class="quiz-result-score" id="result-score" style="color:#16a34a;">-</div>
+          <div class="quiz-result-label" id="result-label">von 10 Fragen richtig</div>
+          <div class="quiz-result-grade" id="result-grade"></div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;">
+            <div style="text-align:center;padding:1rem 1.5rem;background:#f8fafc;border-radius:8px;">
+              <div style="font-size:1.5rem;font-weight:800;color:#16a34a;" id="correct-count">-</div>
+              <div style="font-size:0.8rem;color:#64748b;">Richtig</div>
+            </div>
+            <div style="text-align:center;padding:1rem 1.5rem;background:#f8fafc;border-radius:8px;">
+              <div style="font-size:1.5rem;font-weight:800;color:#dc2626;" id="wrong-count">-</div>
+              <div style="font-size:0.8rem;color:#64748b;">Falsch</div>
+            </div>
+            <div style="text-align:center;padding:1rem 1.5rem;background:#f8fafc;border-radius:8px;">
+              <div style="font-size:1.5rem;font-weight:800;color:#d97706;" id="time-taken">-</div>
+              <div style="font-size:0.8rem;color:#64748b;">Minuten</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-lg" onclick="restartQuiz()">🔄 Nochmal versuchen</button>
+            <button class="btn btn-secondary btn-lg" onclick="showReview()">📋 Antworten überprüfen</button>
+            <a href="index.html" class="btn btn-secondary btn-lg">🏠 Startseite</a>
+          </div>
+        </div>
+
+        <!-- Review -->
+        <div id="review-area" style="display:none;margin-top:2rem;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/questions.js"></script>
+<script src="assets/js/nav.js"></script>
+<script>
+// ── State ────────────────────────────────────────────────
+let selectedCat = 'all';
+let selectedCount = 10;
+let selectedTimerMin = 0;
+let quizQuestions = [];
+let currentQ = 0;
+let correctAnswers = 0;
+let userAnswers = [];
+let timerInterval = null;
+let timerSeconds = 0;
+let quizStartTime = null;
+
+// ── Setup ─────────────────────────────────────────────────
+
+function selectCat(btn) {
+  document.querySelectorAll('#category-filter .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedCat = btn.getAttribute('data-cat');
+  updatePreview();
+}
+
+function selectCount(n, btn) {
+  ['count-btn-10', 'count-btn-20', 'count-btn-all'].forEach(id => document.getElementById(id).classList.remove('active'));
+  btn.classList.add('active');
+  selectedCount = n;
+  updatePreview();
+}
+
+function selectTimer(min, btn) {
+  ['timer-off', 'timer-20', 'timer-45'].forEach(id => document.getElementById(id).classList.remove('active'));
+  btn.classList.add('active');
+  selectedTimerMin = min;
+}
+
+function updatePreview() {
+  const pool = selectedCat === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.category === selectedCat);
+  const count = Math.min(selectedCount, pool.length);
+  document.getElementById('question-preview').innerHTML =
+    `<strong>${pool.length}</strong> Fragen verfügbar in diesem Themenbereich → Es werden <strong>${count}</strong> zufällige Fragen gestellt.`;
+}
+
+// Load stats
+function loadStats() {
+  let history;
+  try { history = JSON.parse(localStorage.getItem('quizHistory') || '[]'); }
+  catch (_) { history = []; }
+  if (!Array.isArray(history) || history.length === 0) return;
+  const card = document.getElementById('stats-card');
+  card.style.display = 'block';
+  // Werte als Integer erzwingen – verhindert XSS via manipulierten localStorage
+  const best    = Math.max(...history.map(h => parseInt(h.pct, 10) || 0));
+  const avg     = Math.round(history.reduce((s, h) => s + (parseInt(h.pct, 10) || 0), 0) / history.length);
+  const lastPct = parseInt(history[history.length - 1].pct, 10) || 0;
+  const count   = history.length;
+  document.getElementById('stats-content').innerHTML = `
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <div><div style="font-size:1.5rem;font-weight:800;color:#2563eb;">${count}×</div><div style="font-size:0.8rem;color:#64748b;">gespielt</div></div>
+      <div><div style="font-size:1.5rem;font-weight:800;color:#16a34a;">${best}%</div><div style="font-size:0.8rem;color:#64748b;">Bestwert</div></div>
+      <div><div style="font-size:1.5rem;font-weight:800;color:#d97706;">${avg}%</div><div style="font-size:0.8rem;color:#64748b;">Durchschnitt</div></div>
+      <div><div style="font-size:1.5rem;font-weight:800;">${lastPct}%</div><div style="font-size:0.8rem;color:#64748b;">Letzte Runde</div></div>
+    </div>`;
+}
+
+// ── Quiz Logic ────────────────────────────────────────────
+
+function startQuiz() {
+  const pool = selectedCat === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.category === selectedCat);
+  quizQuestions = shuffleArray(pool).slice(0, Math.min(selectedCount, pool.length));
+  currentQ = 0;
+  correctAnswers = 0;
+  userAnswers = Array(quizQuestions.length).fill(null);
+  timerSeconds = selectedTimerMin * 60;
+  quizStartTime = Date.now();
+
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+
+  if (selectedTimerMin > 0) {
+    const timerEl = document.getElementById('timer');
+    timerEl.style.display = 'flex';
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  renderQuestion();
+}
+
+function updateTimer() {
+  timerSeconds--;
+  const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+  const s = (timerSeconds % 60).toString().padStart(2, '0');
+  const display = document.getElementById('timer-display');
+  if (display) display.textContent = `${m}:${s}`;
+  const timerEl = document.getElementById('timer');
+  if (timerSeconds <= 60) timerEl.className = 'quiz-timer danger';
+  else if (timerSeconds <= 180) timerEl.className = 'quiz-timer warning';
+  if (timerSeconds <= 0) {
+    clearInterval(timerInterval);
+    finishQuiz();
+  }
+}
+
+function renderQuestion() {
+  const q = quizQuestions[currentQ];
+  const pct = ((currentQ) / quizQuestions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  document.getElementById('question-area').innerHTML = `
+    <div class="quiz-question-card">
+      <div class="quiz-question-meta">
+        <span class="quiz-question-number">Frage ${currentQ + 1} / ${quizQuestions.length}</span>
+        <span class="quiz-question-category">${q.category}</span>
+      </div>
+      <div class="quiz-question-text">${q.question}</div>
+      <div class="quiz-options" id="options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-option" id="opt-${i}" onclick="selectAnswer(${i})">
+            <span class="quiz-option-letter">${'ABCD'[i]}</span>
+            <span class="quiz-option-text">${opt}</span>
+          </button>`).join('')}
+      </div>
+      <div class="quiz-explanation" id="explanation"></div>
+      <div class="quiz-controls" id="quiz-ctrl" style="display:none;">
+        <div style="font-size:0.8rem;color:#64748b;">
+          ${correctAnswers} von ${currentQ + 1} richtig (${Math.round(correctAnswers/(currentQ+1)*100)}%)
+        </div>
+        ${currentQ < quizQuestions.length - 1
+          ? `<button class="btn btn-primary" onclick="nextQuestion()">Nächste Frage →</button>`
+          : `<button class="btn btn-success btn-lg" onclick="finishQuiz()">🏁 Auswertung anzeigen</button>`
+        }
+      </div>
+    </div>`;
+}
+
+function selectAnswer(idx) {
+  const q = quizQuestions[currentQ];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+
+  userAnswers[currentQ] = idx;
+  const isCorrect = idx === q.correct;
+  if (isCorrect) correctAnswers++;
+
+  opts[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) opts[q.correct].classList.add('correct');
+
+  const exp = document.getElementById('explanation');
+  exp.innerHTML = `<strong>${isCorrect ? '✓ Richtig!' : '✗ Leider falsch.'}</strong> ${q.explanation}`;
+  exp.classList.add('visible');
+  document.getElementById('quiz-ctrl').style.display = 'flex';
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuestion();
+}
+
+function finishQuiz() {
+  if (timerInterval) clearInterval(timerInterval);
+  document.getElementById('timer').style.display = 'none';
+
+  const total = quizQuestions.length;
+  const pct = Math.round((correctAnswers / total) * 100);
+  const timeTakenMin = Math.round((Date.now() - quizStartTime) / 60000);
+  const scoreInfo = getScore(correctAnswers, total);
+
+  // Save to history
+  const history = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+  history.push({ pct, correct: correctAnswers, total, date: new Date().toLocaleDateString('de-DE'), cat: selectedCat });
+  localStorage.setItem('quizHistory', JSON.stringify(history.slice(-20)));
+
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'block';
+  document.getElementById('progress-fill').style.width = '100%';
+
+  document.getElementById('result-score').textContent = `${pct}%`;
+  document.getElementById('result-score').style.color = scoreInfo.color;
+  document.getElementById('result-label').textContent = `${correctAnswers} von ${total} Fragen richtig`;
+  document.getElementById('result-grade').innerHTML = `${scoreInfo.emoji} <strong>${scoreInfo.grade}</strong>`;
+  document.getElementById('correct-count').textContent = correctAnswers;
+  document.getElementById('wrong-count').textContent = total - correctAnswers;
+  document.getElementById('time-taken').textContent = timeTakenMin || '<1';
+}
+
+function restartQuiz() {
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('review-area').style.display = 'none';
+  document.getElementById('setup-screen').style.display = 'block';
+  loadStats();
+}
+
+function showReview() {
+  const reviewArea = document.getElementById('review-area');
+  reviewArea.style.display = 'block';
+  reviewArea.innerHTML = `<h2>Antworten-Überprüfung</h2>` +
+    quizQuestions.map((q, i) => {
+      const userAns = userAnswers[i];
+      const isCorrect = userAns === q.correct;
+      return `
+        <div class="card" style="border-left:4px solid ${isCorrect ? '#16a34a' : '#dc2626'};">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">
+            <span class="badge ${isCorrect ? 'badge-green' : 'badge-red'}">${isCorrect ? '✓ Richtig' : '✗ Falsch'}</span>
+            <span class="quiz-question-category">${q.category}</span>
+          </div>
+          <p style="font-weight:600;margin-bottom:0.75rem;">${i+1}. ${q.question}</p>
+          ${q.options.map((opt, j) => `
+            <div style="padding:0.4rem 0.75rem;border-radius:6px;margin-bottom:0.25rem;font-size:0.875rem;
+              background:${j === q.correct ? '#dcfce7' : (j === userAns && !isCorrect ? '#fee2e2' : '#f8fafc')};
+              border:1px solid ${j === q.correct ? '#86efac' : (j === userAns && !isCorrect ? '#fca5a5' : '#e2e8f0')};">
+              <strong>${'ABCD'[j]}.</strong> ${opt}
+              ${j === q.correct ? ' <strong style="color:#16a34a;">← Richtige Antwort</strong>' : ''}
+              ${j === userAns && !isCorrect ? ' <strong style="color:#dc2626;">← Deine Antwort</strong>' : ''}
+            </div>`).join('')}
+          <div style="margin-top:0.5rem;padding:0.6rem;background:#eff6ff;border-radius:6px;font-size:0.85rem;color:#1e40af;">
+            💡 ${q.explanation}
+          </div>
+        </div>`;
+    }).join('');
+  reviewArea.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── Init ──────────────────────────────────────────────────
+updatePreview();
+loadStats();
+</script>
+</body>
+</html>

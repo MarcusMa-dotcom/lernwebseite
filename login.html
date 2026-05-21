@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<title>Anmeldung – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2rem;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+.login-logo { font-size: 3rem; margin-bottom: 0.5rem; }
+.login-uni {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.2rem;
+}
+.login-module {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--hsmw-dark);
+  margin-bottom: 0.25rem;
+}
+.login-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+.login-field {
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+.login-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hsmw-dark);
+  margin-bottom: 0.3rem;
+}
+.login-input {
+  width: 100%;
+  padding: 0.7rem 0.875rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #f8fafc;
+  color: var(--hsmw-dark);
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+.login-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+}
+.login-error {
+  color: var(--error);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+  display: none;
+  text-align: center;
+}
+.login-btn {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.25rem;
+}
+</style>
+</head>
+<body>
+<div class="login-box">
+  <div class="login-logo">📡</div>
+  <div class="login-uni">Hochschule Mittweida</div>
+  <div class="login-module">Programmübertragungstechnik</div>
+  <p class="login-sub">Modul H.74639 &mdash; Bitte anmelden.</p>
+
+  <form id="login-form" autocomplete="off">
+    <div class="login-field">
+      <label class="login-label" for="u-input">Nutzername</label>
+      <input type="text" id="u-input" class="login-input"
+             placeholder="Nutzername" autocomplete="username" autofocus>
+    </div>
+    <div class="login-field">
+      <label class="login-label" for="pw-input">Passwort</label>
+      <input type="password" id="pw-input" class="login-input"
+             placeholder="Passwort" autocomplete="current-password">
+    </div>
+    <div class="login-error" id="login-error">Nutzername oder Passwort falsch.</div>
+    <button type="submit" class="btn btn-primary login-btn">Anmelden</button>
+  </form>
+</div>
+
+<script>
+(async function () {
+  'use strict';
+
+  // SHA-256("student:WalterBruch")
+  const VALID_HASH = '96d81f4b01845edeb600ae2e0017331bc4dc76b69432de1e2fa5241792982af2';
+  const AUTH_KEY   = 'lp_auth_2026';
+
+  if (localStorage.getItem(AUTH_KEY)) {
+    window.location.replace('index.html');
+    return;
+  }
+
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  document.getElementById('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const user = document.getElementById('u-input').value.trim();
+    const pw   = document.getElementById('pw-input').value;
+    const hash = await sha256(user + ':' + pw);
+
+    if (hash === VALID_HASH) {
+      localStorage.setItem(AUTH_KEY, '1');
+      window.location.replace('index.html');
+    } else {
+      const err = document.getElementById('login-error');
+      err.style.display = 'block';
+      document.getElementById('pw-input').value = '';
+      document.getElementById('pw-input').focus();
+    }
+  });
+}());
+</script>
+</body>
+</html>

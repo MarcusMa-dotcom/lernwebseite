@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<meta name="chapter-id" content="komp">
+<title>Komprimierung – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <nav class="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="../index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="../quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="../evaluation.html" class="nav-link"><span class="nav-icon">📊</span> Evaluation</a>
+      <a href="../downloads.html" class="nav-link"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="../forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="../impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="komprimierung.html" class="nav-link active"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Startseite</a> / <span>Komprimierung</span></div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Kapitel 7 · Codecs & Komprimierung</div>
+        <h1 class="chapter-hero-title">🗜️ Videokomprimierung</h1>
+        <p class="chapter-hero-desc">I/P/B-Frames, DCT, Quantisierung, Huffmann – die Grundlagen moderner Video-Codecs und deren Einsatz in der Übertragung.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-icon" style="background:#fff7ed;">🎯</div><div class="card-title">Lernziele</div></div>
+        <ul class="lernziele">
+          <li>I-, P- und B-Frames unterscheiden und erklären</li>
+          <li>GOP-Struktur verstehen</li>
+          <li>DCT, Quantisierung und Huffmann-Algorithmus erläutern</li>
+          <li>Intra-Codecs vs. Long-GOP-Codecs vergleichen</li>
+          <li>NDI und NDI HX Codecs kennen</li>
+          <li>Farbsubsampling (4:4:4, 4:2:2, 4:2:0) verstehen</li>
+        </ul>
+      </div>
+
+      <h2>Warum komprimieren?</h2>
+      <p>Unkomprimiertes Full-HD-Video (1080i 25fps, 4:2:2) benötigt <strong>ca. 1,5 GBit/s</strong>. Durch moderne Komprimierungsverfahren lässt sich dies um Faktor 100–1000 reduzieren – bei akzeptablem Qualitätsverlust.</p>
+
+      <div class="info-box tip">
+        <div class="info-box-icon">💡</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Jevons-Paradox</div>
+          <p>„Die Effizienz, mit der eine Ressource genutzt wird, tendiert dazu, deren Verbrauchsrate zu erhöhen (statt sie zu reduzieren)." – Bessere Codecs führten zu 4K/8K statt zur Bandbreiten-Einsparung.</p>
+        </div>
+      </div>
+
+      <h2>Intra-Frame-Komprimierung (JPEG-Grundlage)</h2>
+      <p>Basis jedes Video-Codecs ist die <strong>Intra-Frame-Komprimierung</strong> – einzelne Bilder werden unabhängig komprimiert (wie JPEG):</p>
+
+      <div class="card">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;font-size:0.9rem;">
+          <div style="padding:0.6rem 1rem;background:#dbeafe;border-radius:8px;text-align:center;font-weight:700;">Bild<br><small>Pixel-Matrix</small></div>
+          <div style="color:#94a3b8;">→</div>
+          <div style="padding:0.6rem 1rem;background:#e0f2fe;border-radius:8px;text-align:center;font-weight:700;">Farb­sub­sampling<br><small>4:2:2 oder 4:2:0</small></div>
+          <div style="color:#94a3b8;">→</div>
+          <div style="padding:0.6rem 1rem;background:#dcfce7;border-radius:8px;text-align:center;font-weight:700;">DCT<br><small>8×8 Blöcke</small></div>
+          <div style="color:#94a3b8;">→</div>
+          <div style="padding:0.6rem 1rem;background:#fef9c3;border-radius:8px;text-align:center;font-weight:700;">Quanti­sierung<br><small>Koeffizienten runden</small></div>
+          <div style="color:#94a3b8;">→</div>
+          <div style="padding:0.6rem 1rem;background:#fce7f3;border-radius:8px;text-align:center;font-weight:700;">Huffmann<br><small>Entropie-Coding</small></div>
+        </div>
+      </div>
+
+      <h3>Farbsubsampling</h3>
+      <table class="data-table">
+        <thead><tr><th>Format</th><th>Y (Luma)</th><th>Cb (Chroma)</th><th>Cr (Chroma)</th><th>Einsatz</th></tr></thead>
+        <tbody>
+          <tr><td><strong>4:4:4</strong></td><td>voll</td><td>voll</td><td>voll</td><td>VFX, Post-Production</td></tr>
+          <tr><td><strong>4:2:2</strong></td><td>voll</td><td>halbiert</td><td>halbiert</td><td>Broadcast, Produktion</td></tr>
+          <tr><td><strong>4:2:0</strong></td><td>voll</td><td>viertel</td><td>viertel</td><td>YouTube, Streaming, H.264/H.265</td></tr>
+        </tbody>
+      </table>
+
+      <h3>DCT – Diskrete Kosinustransformation</h3>
+      <p>Die DCT ist das Herzstück moderner Bildkomprimierung. Sie wandelt einen <strong>8×8-Pixelblock</strong> aus dem Bildbereich (konkrete Helligkeitswerte) in den <strong>Frequenzbereich</strong> um – verlustfrei. Erst die anschließende Quantisierung ist verlustbehaftet.</p>
+
+      <h4>Basisbilder – die Bausteine der DCT</h4>
+      <p>Jeder 8×8-Block lässt sich als gewichtete Summe von <strong>64 Basismustern</strong> darstellen. Diese entstehen als Produkt von horizontalen × vertikalen Kosinus-Schwingungen. Das DC-Koeffizient (oben links) ist der Mittelwert des Blocks, alle anderen sind AC-Koeffizienten:</p>
+
+      <div class="card" style="overflow-x:auto;">
+        <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:3px;min-width:280px;max-width:420px;margin:0 auto;">
+          <!-- Zeile 0: DC + zunehmende horizontale Frequenz -->
+          <div style="aspect-ratio:1;background:linear-gradient(90deg,#fff,#fff);border:2px solid #2A6BB7;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:800;color:#2A6BB7;">DC</div>
+          <div style="aspect-ratio:1;background:linear-gradient(90deg,#fff 0%,#ccc 50%,#fff 100%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:linear-gradient(90deg,#fff 0%,#aaa 25%,#fff 50%,#aaa 75%,#fff 100%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(90deg,#fff,#fff 12%,#aaa 12%,#aaa 25%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(90deg,#fff,#fff 10%,#999 10%,#999 20%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(90deg,#fff,#fff 8%,#888 8%,#888 16%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(90deg,#fff,#fff 6%,#777 6%,#777 12%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(90deg,#eee,#eee 5%,#666 5%,#666 10%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <!-- Zeilen 1-7: schematisch -->
+          <div style="aspect-ratio:1;background:linear-gradient(180deg,#fff 0%,#ccc 50%,#fff 100%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:linear-gradient(135deg,#fff,#ddd,#fff,#ddd,#fff);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:linear-gradient(135deg,#eee,#bbb,#eee);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#e2e8f0;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#dde3ea;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#d8dee6;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#d4d9e2;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#d0d5de;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:linear-gradient(180deg,#fff 0%,#aaa 25%,#fff 50%,#aaa 75%,#fff 100%);border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#cdd3db;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#c9cfd7;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#c5cbd3;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#c1c7cf;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#bdc3cb;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#b9bfc7;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#b5bbc3;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#b1b7bf;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#adb3bb;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#a9afb7;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#a5abb3;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#a1a7af;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#9da3ab;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#999fa7;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#959ba3;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#91979f;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#8d939b;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#898f97;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#858b93;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#81878f;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#7d838b;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#797f87;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#757b83;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#71777f;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#6d737b;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#696f77;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#656b73;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#61676f;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#5d636b;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#595f67;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#555b63;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#51575f;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#4d535b;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#4a4f57;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#464c54;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#434850;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#3f444c;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#3b4048;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#373c44;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#333840;border:1px solid #cbd5e1;border-radius:3px;"></div>
+          <div style="aspect-ratio:1;background:#30353d;border:1px solid #cbd5e1;border-radius:3px;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.5rem;font-size:0.75rem;color:#64748b;">
+          <span>← niedrige Frequenz (DC)</span>
+          <span style="text-align:center;">→ steigende horiz. Frequenz →</span>
+          <span>hohe Frequenz →</span>
+        </div>
+        <p style="font-size:0.8rem;color:#64748b;margin:0.25rem 0 0;text-align:center;">Vertikale Frequenz steigt von oben nach unten. Oben links = DC (Gleichanteil). Interaktive Version: <a href="https://weitz.de/dct/" target="_blank" rel="noopener noreferrer" style="color:var(--hsmw-blue);">weitz.de/dct</a></p>
+      </div>
+
+      <h4>Energiekonzentration – der Schlüssel zur Komprimierung</h4>
+      <p>Bei natürlichen Bildern konzentriert sich fast die gesamte „Energie" (= bedeutsame Information) in den <strong>niedrigen Frequenzen oben links</strong> der Koeffizientenmatrix. Die meisten Koeffizienten rechts unten sind nahezu null.</p>
+
+      <div class="card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center;">
+          <div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:140px;">
+              <div style="aspect-ratio:1;background:#1e3a8a;border-radius:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.6rem;font-weight:800;">254</div>
+              <div style="aspect-ratio:1;background:#1d4f8a;border-radius:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.6rem;">-31</div>
+              <div style="aspect-ratio:1;background:#3b82f6;border-radius:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.6rem;">8</div>
+              <div style="aspect-ratio:1;background:#93c5fd;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-size:0.6rem;">-2</div>
+              <div style="aspect-ratio:1;background:#2563eb;border-radius:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.6rem;">-17</div>
+              <div style="aspect-ratio:1;background:#60a5fa;border-radius:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.6rem;">5</div>
+              <div style="aspect-ratio:1;background:#bfdbfe;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-size:0.6rem;">1</div>
+              <div style="aspect-ratio:1;background:#eff6ff;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-size:0.6rem;">0</div>
+              <div style="aspect-ratio:1;background:#60a5fa;border-radius:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.6rem;">4</div>
+              <div style="aspect-ratio:1;background:#bfdbfe;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-size:0.6rem;">-1</div>
+              <div style="aspect-ratio:1;background:#eff6ff;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-size:0.6rem;">0</div>
+              <div style="aspect-ratio:1;background:#f8fafc;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.6rem;">0</div>
+              <div style="aspect-ratio:1;background:#dbeafe;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-size:0.6rem;">-1</div>
+              <div style="aspect-ratio:1;background:#eff6ff;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-size:0.6rem;">0</div>
+              <div style="aspect-ratio:1;background:#f8fafc;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.6rem;">0</div>
+              <div style="aspect-ratio:1;background:#f8fafc;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.6rem;">0</div>
+            </div>
+            <p style="font-size:0.75rem;color:#64748b;margin:0.3rem 0 0;">Koeffizientenmatrix (4×4 vereinfacht): Energie konzentriert sich oben links (dunkelblau = hohe Werte).</p>
+          </div>
+          <div style="font-size:0.875rem;">
+            <p><strong>Praktische Konsequenz:</strong></p>
+            <ul style="margin:0;padding-left:1.2rem;">
+              <li>Bereits ~50 % der Basismuster reichen oft aus, um ein Bild nahezu verlustfrei darzustellen</li>
+              <li>Koeffizienten nahe 0 → können auf 0 gesetzt werden (Quantisierung)</li>
+              <li>Nach Quantisierung: viele Nullen → <strong>Run-Length-Coding</strong> sehr effizient</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h4>Zig-Zag-Scan & anschließende Entropiecodierung</h4>
+      <p>Nach der Quantisierung werden die 64 Koeffizienten im <strong>Zig-Zag-Muster</strong> ausgelesen – von DC (oben links) bis zur höchsten Frequenz (unten rechts). So entstehen lange Folgen von Nullen am Ende, die Run-Length-Coding optimal ausnutzt. Danach folgt Huffmann-Codierung.</p>
+      <div class="key-concept">
+        <div class="key-concept-title">Gesamtpipeline eines Blocks</div>
+        <div style="font-family:monospace;font-size:0.85rem;text-align:center;">
+          8×8 Pixel → <strong>DCT</strong> → 64 Koeffizienten → <strong>Quantisierung</strong> → viele Nullen → <strong>Zig-Zag</strong> → <strong>RLC</strong> → <strong>Huffmann</strong> → Bitstream
+        </div>
+      </div>
+
+      <h3>Huffmann-Algorithmus (Variable Length Coding)</h3>
+      <p>Häufig vorkommende Symbole bekommen kurze Codes, seltenere bekommen längere Codes – ähnlich dem Morsealphabet (E = „." = 1 Bit, Q = „– – . –"). Verlustfrei.</p>
+      <p><strong>Run-Length-Coding (RLC):</strong> Wiederholungen werden komprimiert: AAAAAAABBBCCCD → 7A 3B 3C 1D</p>
+
+      <h2>Inter-Frame-Komprimierung (Long GOP)</h2>
+      <p>Moderne Codecs nutzen <strong>temporale Redundanz</strong> zwischen aufeinanderfolgenden Frames – benachbarte Frames sind meist sehr ähnlich.</p>
+
+      <div class="three-col">
+        <div class="card" style="margin:0;border-top:4px solid #4f46e5;">
+          <h4 style="color:#4f46e5;">I-Frame</h4>
+          <p style="font-size:0.85rem;"><strong>Intra Coded Picture</strong> – vollständiges Bild, keine Referenz auf andere Frames. Einstiegspunkt einer GOP. Entspricht einem JPEG-Bild.</p>
+          <p style="font-size:0.8rem;color:#64748b;">Größtes Paket – höchste Qualität</p>
+        </div>
+        <div class="card" style="margin:0;border-top:4px solid #16a34a;">
+          <h4 style="color:#16a34a;">P-Frame</h4>
+          <p style="font-size:0.85rem;"><strong>Predictive Coded Picture</strong> – nutzt Informationen aus dem vorherigen I- oder P-Frame. Nur die Unterschiede werden gespeichert.</p>
+          <p style="font-size:0.8rem;color:#64748b;">Mittelgroß – effizienter als I</p>
+        </div>
+        <div class="card" style="margin:0;border-top:4px solid #d97706;">
+          <h4 style="color:#d97706;">B-Frame</h4>
+          <p style="font-size:0.85rem;"><strong>Bidirectional Coded Picture</strong> – nutzt vorherige UND nachfolgende I/P-Frames als Referenz. Höchste Komprimierung.</p>
+          <p style="font-size:0.8rem;color:#64748b;">Kleinstes Paket – höchste Komprimierung</p>
+        </div>
+      </div>
+
+      <h3>GOP – Group of Pictures</h3>
+      <p>Eine GOP (Group of Pictures) ist eine Sequenz von I, P und B-Frames, die mit einem I-Frame beginnt. Typische Struktur:</p>
+      <div class="key-concept">
+        <div class="key-concept-title">Typische GOP-Struktur</div>
+        <div style="font-family:monospace;font-size:1.1rem;text-align:center;letter-spacing:0.1em;padding:0.5rem;">
+          <span style="color:#4f46e5;font-weight:900;">I</span> B B
+          <span style="color:#16a34a;font-weight:900;">P</span> B B
+          <span style="color:#16a34a;font-weight:900;">P</span> B B
+          <span style="color:#16a34a;font-weight:900;">P</span> B B
+          <span style="color:#4f46e5;font-weight:900;">I</span>
+        </div>
+        <p style="text-align:center;color:#475569;margin:0;font-size:0.85rem;">Typische GOP-Länge: 12–30 Frames (0,5–1,2 Sekunden bei 25 fps)</p>
+      </div>
+
+      <h2>Intra-Codecs vs. Long-GOP-Codecs</h2>
+      <table class="data-table">
+        <thead><tr><th></th><th>Intra-Codecs</th><th>Long-GOP-Codecs</th></tr></thead>
+        <tbody>
+          <tr><td>Beispiele</td><td>ProRes, DNxHD, XAVC-I</td><td>H.264, H.265, XAVC-L</td></tr>
+          <tr><td>Frame-Typen</td><td>Nur I-Frames</td><td>I, P, B-Frames</td></tr>
+          <tr><td>Dateigröße</td><td>Groß</td><td>Sehr klein</td></tr>
+          <tr><td>Schnittzugriff</td><td>Frame-genau sofort</td><td>Nur ab I-Frame möglich</td></tr>
+          <tr><td>Fehler-Recovery</td><td>Betrifft nur einen Frame</td><td>Gesamte GOP betroffen</td></tr>
+          <tr><td>Einsatz</td><td>Produktion, Post</td><td>Distribution, Streaming</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box tip">
+        <div class="info-box-icon">💡</div>
+        <div class="info-box-content">
+          <div class="info-box-title">Klausurtipp: Intra vs. Long-GOP</div>
+          <p>„Intra-Codecs sind zu bevorzugen" (Laut Vorlesungsfolien). Bei Produktionsumgebungen bevorzugt man Intra-Codecs wegen schnellem Schnitt und besserer Fehlertoleranz. Long-GOP für Distribution (Internet-Streaming).</p>
+        </div>
+      </div>
+
+      <h2>Selbsttest</h2>
+      <div id="mini-quiz-komp"></div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <a href="sng.html" class="btn btn-secondary">← SNG</a>
+        <a href="glasfaser.html" class="btn btn-primary">Glasfasertechnik →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/questions.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script>
+const container=document.getElementById('mini-quiz-komp');
+const qs=shuffleArray(QUESTIONS.filter(q=>q.category==='Komprimierung')).slice(0,3);
+let current=0;
+function renderQ(){const q=qs[current];container.innerHTML=`<div class="quiz-question-card"><div class="quiz-question-meta"><span class="quiz-question-number">Frage ${current+1}/${qs.length}</span><span class="quiz-question-category">Komprimierung</span></div><div class="quiz-question-text">${q.question}</div><div class="quiz-options">${q.options.map((o,i)=>`<button class="quiz-option" onclick="answer(${i})"><span class="quiz-option-letter">${'ABCD'[i]}</span><span class="quiz-option-text">${o}</span></button>`).join('')}</div><div class="quiz-explanation" id="exp"></div><div class="quiz-controls" id="ctrl" style="display:none;">${current<qs.length-1?`<button class="btn btn-primary" onclick="next()">Weiter →</button>`:`<a href="../quiz.html" class="btn btn-primary">Zur Übungsklausur 🎯</a>`}</div></div>`;}
+function answer(idx){const q=qs[current];document.querySelectorAll('.quiz-option').forEach(o=>o.disabled=true);const exp=document.getElementById('exp');if(idx===q.correct){document.querySelectorAll('.quiz-option')[idx].classList.add('correct');exp.innerHTML=`<strong>✓ Richtig!</strong> ${q.explanation}`;}else{document.querySelectorAll('.quiz-option')[idx].classList.add('wrong');document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');exp.innerHTML=`<strong>✗ Falsch.</strong> ${q.explanation}`;}exp.classList.add('visible');document.getElementById('ctrl').style.display='flex';}
+function next(){current++;renderQ();}
+renderQ();
+</script>
+</body>
+</html>

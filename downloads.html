@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<script>if(!localStorage.getItem("lp_auth_2026"))window.location.replace("/login.html");</script>
+<title>Downloads – Programmübertragungstechnik</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.dl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem; }
+.dl-card {
+  background:#fff; border:1px solid var(--border); border-radius:12px;
+  padding:1.25rem 1.5rem; display:flex; flex-direction:column; gap:0.6rem;
+  transition:box-shadow 0.15s, border-color 0.15s;
+}
+.dl-card:hover { box-shadow:0 4px 16px rgba(42,107,183,0.12); border-color:var(--hsmw-blue); }
+.dl-icon { font-size:2rem; line-height:1; }
+.dl-title { font-weight:700; color:var(--hsmw-dark); font-size:1rem; }
+.dl-desc { font-size:0.85rem; color:#64748b; line-height:1.5; flex:1; }
+.dl-meta { font-size:0.78rem; color:#94a3b8; }
+.dl-btn {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  padding:0.55rem 1rem; background:var(--hsmw-blue); color:#fff;
+  border-radius:8px; text-decoration:none; font-weight:600; font-size:0.875rem;
+  transition:background 0.15s; align-self:flex-start; margin-top:0.25rem;
+}
+.dl-btn:hover { background:var(--hsmw-blue-dark); }
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-badge">📡</div>
+      <div class="sidebar-logo-text">
+        <div class="uni">Hochschule Mittweida</div>
+        <div class="module">Programmübertr.</div>
+      </div>
+    </a>
+    <div class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html" class="nav-link"><span class="nav-icon">🏠</span> Startseite</a>
+      <a href="quiz.html" class="nav-link"><span class="nav-icon">🎯</span> Übungsklausur</a>
+      <a href="downloads.html" class="nav-link active"><span class="nav-icon">📥</span> Downloads</a>
+      <a href="forum.html" class="nav-link"><span class="nav-icon">💬</span> Kontakt</a>
+      <a href="impressum.html" class="nav-link"><span class="nav-icon">⚖️</span> Impressum</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Kapitel</div>
+      <a href="kapitel/mpeg-ts.html" class="nav-link"><span class="nav-icon">📦</span> MPEG-TS</a>
+      <a href="kapitel/cdn.html" class="nav-link"><span class="nav-icon">🌐</span> CDN</a>
+      <a href="kapitel/http-streaming.html" class="nav-link"><span class="nav-icon">▶️</span> HTTP Streaming</a>
+      <a href="kapitel/srt.html" class="nav-link"><span class="nav-icon">🔒</span> SRT</a>
+      <a href="kapitel/smpte-2110.html" class="nav-link"><span class="nav-icon">🎬</span> SMPTE ST 2110</a>
+      <a href="kapitel/sng.html" class="nav-link"><span class="nav-icon">🛰️</span> SNG</a>
+      <a href="kapitel/komprimierung.html" class="nav-link"><span class="nav-icon">🗜️</span> Komprimierung</a>
+      <a href="kapitel/glasfaser.html" class="nav-link"><span class="nav-icon">💡</span> Glasfasertechnik</a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn">☰</button>
+      <div class="breadcrumb"><a href="index.html">Startseite</a> / <span>Downloads</span></div>
+      <div class="topbar-right"><span class="progress-pill">0/8 Kapitel</span></div>
+    </div>
+
+    <div class="page-content">
+      <div class="chapter-hero">
+        <div class="chapter-hero-label">Modul H.74639 · Hochschule Mittweida</div>
+        <h1 class="chapter-hero-title">📥 Downloads</h1>
+        <p class="chapter-hero-desc">Vorlesungsskript, Handouts und echte Klausuren als PDF zum Herunterladen.</p>
+      </div>
+
+      <h2>Vorlesungsunterlagen</h2>
+      <div class="dl-grid">
+
+        <div class="dl-card">
+          <div class="dl-icon">📖</div>
+          <div class="dl-title">Vorlesungsskript</div>
+          <div class="dl-desc">Vollständiges Skript zur Vorlesung Programmübertragungstechnik – alle Kapitel kompakt zusammengefasst.</div>
+          <div class="dl-meta">PDF · 347 KB</div>
+          <a href="downloads/script.pdf" class="dl-btn" download>
+            ⬇ Herunterladen
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div class="dl-icon">🛰️</div>
+          <div class="dl-title">SNG Handout</div>
+          <div class="dl-desc">Ausführliches Handout zum Thema Satellite News Gathering – inkl. Blockschaltbilder, Frequenztabellen und Berechnungsbeispielen.</div>
+          <div class="dl-meta">PDF · 3,7 MB</div>
+          <a href="downloads/handout-sng.pdf" class="dl-btn" download>
+            ⬇ Herunterladen
+          </a>
+        </div>
+
+      </div>
+
+      <h2>Klausuren</h2>
+      <div class="dl-grid">
+
+        <div class="dl-card">
+          <div class="dl-icon">📋</div>
+          <div class="dl-title">Klausur 2023</div>
+          <div class="dl-desc">Originalklausur Programmübertragungstechnik, Wintersemester 2023 – mit allen Aufgaben und Bewertungshinweisen.</div>
+          <div class="dl-meta">PDF · 164 KB</div>
+          <a href="downloads/Klausur_2023_final.pdf" class="dl-btn" download>
+            ⬇ Herunterladen
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div class="dl-icon">✅</div>
+          <div class="dl-title">Klausur 2024 – Erwartungshorizont</div>
+          <div class="dl-desc">Musterlösungen und Erwartungshorizont zur Klausur 2024 – ideal zur Kontrolle der eigenen Antworten.</div>
+          <div class="dl-meta">PDF · 137 KB</div>
+          <a href="downloads/Klausur_2024_erwartungsH.pdf" class="dl-btn" download>
+            ⬇ Herunterladen
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div class="dl-icon">🎓</div>
+          <div class="dl-title">Modulprüfung</div>
+          <div class="dl-desc">Vollständige Modulprüfung Programmübertragungstechnik als Referenz für Format und Aufgabentypen.</div>
+          <div class="dl-meta">PDF · 518 KB</div>
+          <a href="downloads/Modulprüfung.pdf" class="dl-btn" download>
+            ⬇ Herunterladen
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

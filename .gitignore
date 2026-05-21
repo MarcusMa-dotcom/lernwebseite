@@ -1,0 +1,30 @@
+# ── Sensible Daten ────────────────────────────────────────────
+.env
+
+# ── Klausur-PDFs (urheberrechtlich geschützt, nicht im Repo) ──
+downloads/*.pdf
+
+# ── macOS ─────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V5
+.Trashes
+Icon?
+Thumbs.db
+
+# ── Editor ────────────────────────────────────────────────────
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# ── Docker ────────────────────────────────────────────────────
+*.log
