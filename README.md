@@ -36,7 +36,7 @@ Interaktives Lernportal zur Klausurvorbereitung für das Modul **Programmübertr
 ### Setup
 
 ```bash
-git clone https://gitlab.mcsteam.net/mmathy/lernwebseite.git
+git clone https://github.com/MarcusMa-dotcom/lernwebseite.git
 cd lernwebseite
 
 # Umgebungsvariablen anlegen
@@ -66,7 +66,7 @@ mkdir -p /opt/lernportal
 cd /opt/lernportal
 
 # Repo klonen
-git clone https://gitlab.mcsteam.net/mmathy/lernwebseite.git .
+git clone https://github.com/MarcusMa-dotcom/lernwebseite.git .
 
 # Umgebungsvariablen anlegen
 cp .env.example .env
